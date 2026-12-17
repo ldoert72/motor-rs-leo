@@ -1,4 +1,4 @@
-"""Backtest v2 · mismas reglas que la v8.6 del Excel. Se corre a mano desde GitHub (Actions → Backtest RS → Run workflow).
+"""Backtest v3 (+ anticipación: estiradas vs quietas) · mismas reglas que la v8.6 del Excel. Se corre a mano desde GitHub (Actions → Backtest RS → Run workflow).
 
 Para cada fecha (cada 5 sesiones, ~8 años): ¿cuánto le ganó cada acción al S&P 500 20 y 60 sesiones después?
 Se compara cada modo contra la BASE (todas las que pasan el filtro base ese mismo día).
@@ -85,7 +85,51 @@ def calcular(C, H, L, V, b, clas):
         '3 · Sacudida (Punto Azul v3 ≤5 velas)': base & (pa_dias <= 5),
         '4 · Nuevas Líderes (top 3% 1M)': base & top3,
     }
-    return modos, alineada, solo_lider, est, gr
+    return modos, alineada, solo_lider, est, gr, base, rating
+
+
+def anticipacion(C, H, L, V, base, rating, solo_lider):
+    """v3 · ¿Conviene comprar líderes ESTIRADAS o QUIETAS? Universo: filtro base + RS 80+ (líderes).
+    Medidas con fuente: ATR múltiplo de la SMA 50 (Jeff Sun) · rango que se contrae y volumen seco (VCP Minervini,
+    anticipación Stockbee) · cerca de la EMA 8/21 (surfear la media, Qullamaggie). Los CORTES los decide este backtest."""
+    prev = C.shift(1)
+    tr = np.maximum(H - L, np.maximum((H - prev).abs(), (L - prev).abs()))
+    atr = tr.rolling(14).mean()
+    s50 = C.rolling(50).mean()
+    atrx = ((C - s50) / s50) / (atr / C)                      # fórmula ATRx (indicadores basados en Jeff Sun)
+    rng = (H / L - 1) * 100
+    contr = rng.rolling(5).mean() / rng.rolling(20).mean()    # <1 = el rango se está achicando
+    vseco = V.rolling(5).mean() / V.rolling(50).mean()        # <1 = volumen seco
+    e8, e21 = C.ewm(span=8, adjust=False).mean(), C.ewm(span=21, adjust=False).mean()
+    d8, d21 = (C - e8) / atr, (C - e21) / atr                 # distancia en ATR (negativo = debajo)
+    hi52 = C.rolling(252, min_periods=200).max(); bajo = (1 - C / hi52) * 100
+    estirada_reciente = (atrx >= 4).rolling(20).max().astype(bool)
+    lid = base & (rating >= 80)
+    G = {
+        'A0 · Líderes (base + RS 80+)': lid,
+        'A1 · Estirada ATRx < 2': lid & (atrx < 2),
+        'A2 · Estirada ATRx 2-4': lid & (atrx >= 2) & (atrx < 4),
+        'A3 · Estirada ATRx 4-7': lid & (atrx >= 4) & (atrx < 7),
+        'A4 · Estirada ATRx 7-10': lid & (atrx >= 7) & (atrx < 10),
+        'A5 · Estirada ATRx 10+': lid & (atrx >= 10),
+        'B1 · Rango 5d/20d < 0.7 (muy apretada)': lid & (contr < 0.7),
+        'B2 · Rango 5d/20d 0.7-1': lid & (contr >= 0.7) & (contr < 1),
+        'B3 · Rango 5d/20d 1+ (se expande)': lid & (contr >= 1),
+        'C1 · Volumen 5d/50d < 0.7 (seco)': lid & (vseco < 0.7),
+        'C2 · Volumen 5d/50d 0.7-1': lid & (vseco >= 0.7) & (vseco < 1),
+        'C3 · Volumen 5d/50d 1+': lid & (vseco >= 1),
+        'D1 · Precio a ±0.5 ATR de EMA 8': lid & (d8.abs() <= 0.5),
+        'D2 · Precio a ±1 ATR de EMA 21': lid & (d21.abs() <= 1),
+        'D3 · Precio 2+ ATR sobre EMA 21': lid & (d21 >= 2),
+        'E1 · Estuvo estirada (ATRx 4+ en 20d) y volvió a EMA 21': lid & estirada_reciente & (d21.abs() <= 1),
+        'E2 · Estuvo estirada y volvió a EMA 8': lid & estirada_reciente & (d8.abs() <= 0.5),
+        'F1 · A menos de 5% del máximo 52s': lid & (bajo < 5),
+        'F2 · 5-15% bajo el máximo': lid & (bajo >= 5) & (bajo < 15),
+        'F3 · 15-25% bajo el máximo': lid & (bajo >= 15) & (bajo <= 25),
+        'G1 · QUIETA: rango<1 + vol<1 + ATRx<4 + a <15% del máx.': lid & (contr < 1) & (vseco < 1) & (atrx < 4) & (bajo < 15),
+        'G2 · QUIETA y apretada: rango<0.7 + vol<0.7 + ATRx<4 + a <15% del máx.': lid & (contr < 0.7) & (vseco < 0.7) & (atrx < 4) & (bajo < 15),
+    }
+    return G
 
 def resumir(series, etiqueta, regimen, filas):
     for h, v in series.items():
@@ -105,7 +149,7 @@ def main():
     clas = pd.read_csv(m.OUT + 'clasificacion.csv')
     C, H, L, V, b = preparar(px, b)
     print('datos', C.shape, round((time.time() - t0) / 60, 1), 'min', flush=True)
-    modos, alineada, solo_lider, est, gr = calcular(C, H, L, V, b, clas)
+    modos, alineada, solo_lider, est, gr, base, rating = calcular(C, H, L, V, b, clas)
     fwd = {h: (C.shift(-h) / C - 1).sub(b.shift(-h) / b - 1, axis=0) * 100 for h in H_FWD}
     regimen = pd.Series(np.where(b > b.rolling(200).mean(), 'SPX sobre SMA200', 'SPX bajo SMA200'), index=C.index)
     fechas = C.index[300:-60:PASO]
@@ -117,6 +161,16 @@ def main():
             resumir(ser, {'Modo': nombre, 'Industria': sub}, regimen, filas)
         print(nombre, 'ok', flush=True)
     out = pd.DataFrame(filas)
+    # v3: anticipación (¿estiradas o quietas?)
+    afil = []
+    for nombre, mask in anticipacion(C, H, L, V, base, rating, solo_lider).items():
+        for sub, extra in (('Todas', None), ('Industria solo Líder', solo_lider)):
+            mk = mask.loc[fechas] if extra is None else (mask & extra).loc[fechas]
+            ser = {h: fwd[h].loc[fechas].where(mk).stack().dropna() for h in H_FWD}
+            resumir(ser, {'Grupo': nombre, 'Industria': sub}, regimen, afil)
+        print(nombre, 'ok', flush=True)
+    aout = pd.DataFrame(afil)
+    aout.to_csv(m.OUT + 'backtest_anticipacion.csv', index=False)
     # industrias: rendimiento del GRUPO (vs SPX) según su estado
     gfwd = {h: (gr.shift(-h) / gr - 1) * 100 for h in H_FWD}
     gfil = []
@@ -132,6 +186,8 @@ def main():
         fh.write(out.to_string(index=False))
         fh.write('\n\nINDUSTRIAS (grupo vs SPX según su estado IBD)\n')
         fh.write(gout.to_string(index=False))
+        fh.write('\n\nANTICIPACIÓN (líderes estiradas vs quietas)\n')
+        fh.write(aout.to_string(index=False))
     print(gout.to_string(index=False))
 
 if __name__ == '__main__':
