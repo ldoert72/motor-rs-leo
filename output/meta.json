@@ -1,12 +1,12 @@
 {
- "fecha_datos": "2026-12-16",
+ "fecha_datos": "2026-12-17",
  "benchmark": "^GSPC",
- "spx_dd_60": -10.81,
+ "spx_dd_60": -8.17,
  "spx_pico_60": "2026-10-06",
  "correccion_activa": true,
- "acciones": 5445,
+ "acciones": 5295,
  "universo": 5503,
  "sin_datos": 0,
- "minutos": 4.3,
- "generado_utc": "2026-12-17 13:36"
+ "minutos": 3.9,
+ "generado_utc": "2026-12-17 19:47"
 }
