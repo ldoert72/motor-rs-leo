@@ -1,0 +1,211 @@
+"""Motor RS Leo — calcula cada noche la fuerza relativa de todas las acciones de EE.UU., sus industrias y sectores.
+Salida (carpeta output/):
+  acciones.csv     una fila por acción: RS Rating, línea RS (máximos, distancias, 5/20 sesiones), ADR, EMAs, banderas de modo
+  industrias.csv   una fila por industria (índice equiponderado de sus acciones líquidas)
+  sectores.csv     igual, por sector
+  meta.json        fecha de los datos, cuántas acciones se descargaron y cuántas faltaron
+No inventa datos: si una acción no tiene historia suficiente, sus columnas quedan vacías.
+"""
+import io, json, sys, time, datetime as dt
+import numpy as np, pandas as pd, requests
+
+BENCH = '^GSPC'                       # S&P 500 (SPX). Si falla, se usa SPY.
+HIST = '2y'                           # historia descargada
+LOOK = 250                            # ventana de máximos de la línea RS y del precio
+OUT = 'output/'
+STUDY_PRICE, STUDY_DV = 5.0, 5.0      # universo para medir industrias: $5+ y $5M+/día
+MIN_MEMBERS = 5
+CORR_DD = -0.05                       # corrección activa si el SPX está 5% o más bajo su máximo de 60 sesiones
+UA = {'User-Agent': 'Mozilla/5.0'}
+
+# ---------------------------------------------------------------- universo
+def universo():
+    url = 'https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqtraded.txt'
+    t = pd.read_csv(io.StringIO(requests.get(url, headers=UA, timeout=60).text), sep='|')
+    t = t[(t['Test Issue'] == 'N') & (t['ETF'] == 'N') & (t['Nasdaq Traded'] == 'Y')]
+    t = t[t['Symbol'].astype(str).str.fullmatch(r'[A-Z]{1,5}(\.[A-Z])?')]
+    name = t['Security Name'].astype(str).str.lower()
+    bad = name.str.contains('warrant|right|unit|preferred|depositary share|notes due|% notes|debenture', regex=True)
+    t = t[~bad]
+    return sorted(t['Symbol'].str.replace('.', '-', regex=False).unique())
+
+# ---------------------------------------------------------------- precios
+def descargar(tickers):
+    import yfinance as yf
+    frames, faltan = [], []
+    for i in range(0, len(tickers), 200):
+        lote = tickers[i:i + 200]
+        for intento in range(3):
+            try:
+                d = yf.download(lote, period=HIST, interval='1d', auto_adjust=True, group_by='ticker',
+                                threads=True, progress=False)
+                break
+            except Exception as e:
+                print('reintento', i, e); time.sleep(20 * (intento + 1)); d = None
+        if d is None or d.empty:
+            faltan += lote; continue
+        for t in lote:
+            try:
+                x = d[t][['Open', 'High', 'Low', 'Close', 'Volume']].dropna(subset=['Close'])
+            except KeyError:
+                x = pd.DataFrame()
+            if len(x) == 0: faltan.append(t); continue
+            x = x.assign(Ticker=t); frames.append(x)
+        print(f'{min(i + 200, len(tickers))}/{len(tickers)}', flush=True)
+    px = pd.concat(frames).reset_index().rename(columns={'index': 'Date'})
+    return px, faltan
+
+def benchmark():
+    import yfinance as yf
+    for b in (BENCH, 'SPY'):
+        try:
+            s = yf.download(b, period=HIST, auto_adjust=True, progress=False)['Close'].squeeze().dropna()
+            if len(s) > LOOK: return b, s
+        except Exception as e: print('bench', b, e)
+    raise SystemExit('Sin benchmark: no se generan resultados (no se inventan datos).')
+
+def industrias_map(tickers):
+    """Industria y sector. Se guarda en output/clasificacion.csv y solo se pide a Yahoo lo que falta (máx. 400 por noche)."""
+    import yfinance as yf
+    path = OUT + 'clasificacion.csv'
+    try: cl = pd.read_csv(path)
+    except FileNotFoundError: cl = pd.DataFrame(columns=['Ticker', 'Sector', 'Industry'])
+    falta = [t for t in tickers if t not in set(cl.Ticker)][:400]
+    nuevos = []
+    for t in falta:
+        try:
+            inf = yf.Ticker(t).info
+            nuevos.append({'Ticker': t, 'Sector': inf.get('sector'), 'Industry': inf.get('industry')})
+        except Exception: nuevos.append({'Ticker': t, 'Sector': None, 'Industry': None})
+    if nuevos: cl = pd.concat([cl, pd.DataFrame(nuevos)]).drop_duplicates('Ticker', keep='last')
+    cl.to_csv(path, index=False)
+    return cl
+
+# ---------------------------------------------------------------- cálculo (puro, sin red: se puede probar)
+def rs_score(c, at):
+    """Fórmula IBD/Fred6724: 40% últimos 3 meses + 20% cada uno de los 3 trimestres anteriores. at = fila (negativa)."""
+    n = len(c)
+    out = {}
+    for k, w in ((63, .4), (126, .2), (189, .2), (252, .2)):
+        a, b = n + at, n + at - k
+        out[k] = (c.iloc[a] / c.iloc[b] - 1) if b >= 0 else pd.Series(np.nan, index=c.columns)
+    s = sum(w * out[k] for k, w in ((63, .4), (126, .2), (189, .2), (252, .2)))
+    # historia corta (IPO): usar los periodos disponibles, reponderados
+    wsum = sum(w * out[k].notna() for k, w in ((63, .4), (126, .2), (189, .2), (252, .2)))
+    s2 = sum(w * out[k].fillna(0) for k, w in ((63, .4), (126, .2), (189, .2), (252, .2))) / wsum.replace(0, np.nan)
+    return s.fillna(s2)
+
+def percentil(score):
+    r = score.rank(pct=True)
+    return np.floor(r * 99.999).clip(1, 99)
+
+def calcular(px, bench, clas, bench_name):
+    C = px.pivot(index='Date', columns='Ticker', values='Close').sort_index()
+    H = px.pivot(index='Date', columns='Ticker', values='High').reindex(C.index)
+    L = px.pivot(index='Date', columns='Ticker', values='Low').reindex(C.index)
+    V = px.pivot(index='Date', columns='Ticker', values='Volume').reindex(C.index)
+    b = bench.reindex(C.index).ffill()
+    last = C.index[-1]
+    vivos = C.columns[C.iloc[-1].notna() & (C.notna().sum() >= 60)]          # cotiza hoy y tiene 60+ sesiones
+    C, H, L, V = C[vivos], H[vivos], L[vivos], V[vivos]
+    nbar = C.notna().sum()
+    Cf = C.ffill()
+
+    res = pd.DataFrame(index=vivos)
+    res['Barras'] = nbar
+    res['Precio'] = Cf.iloc[-1]
+    # RS Rating hoy y hace 20/60/120 sesiones (mismo método)
+    for lag, col in ((0, 'RS_Rating'), (20, 'RS_Rating_20'), (60, 'RS_Rating_60'), (120, 'RS_Rating_120')):
+        sc = rs_score(Cf, -1 - lag)
+        ok = nbar > lag + 63
+        res[col] = percentil(sc[ok]).reindex(vivos)
+    # línea RS = precio / SPX
+    R = Cf.div(b, axis=0)
+    W = R.iloc[-(LOOK + 1):]                  # 251 filas: hoy + 250 previas
+    prev_max = W.iloc[:-1].max()
+    hoy = R.iloc[-1]
+    enough = nbar >= 120
+    res['RS_NH250'] = ((hoy >= prev_max) & enough).astype(int)
+    # sesiones desde el último máximo de 250 sesiones de la línea RS (0 = hoy)
+    ds = []
+    arr = R.values
+    for j in range(arr.shape[1]):
+        col = arr[:, j]; v = ~np.isnan(col)
+        if v.sum() < 120: ds.append(np.nan); continue
+        best = np.nan
+        for back in range(0, 61):           # se revisan los últimos 60 días
+            i = len(col) - 1 - back
+            win = col[max(0, i - LOOK):i]
+            if np.isnan(col[i]) or np.all(np.isnan(win)): continue
+            if col[i] >= np.nanmax(win): best = back; break
+        ds.append(best)
+    res['RS_Dias_desde_NH'] = ds
+    res['RS_Dist_Max'] = (hoy / W.max() - 1) * 100                  # % bajo el máximo de 250 (incluye hoy) → ≤ 0
+    res['RS_5d'] = (hoy / R.iloc[-6] - 1) * 100
+    res['RS_20d'] = (hoy / R.iloc[-21] - 1) * 100
+    res['Supera_SPX_5d'] = (Cf.iloc[-1] / Cf.iloc[-6] - 1 > b.iloc[-1] / b.iloc[-6] - 1).astype(int)
+    res['Supera_SPX_20d'] = (Cf.iloc[-1] / Cf.iloc[-21] - 1 > b.iloc[-1] / b.iloc[-21] - 1).astype(int)
+    # precio
+    Hw = H.iloc[-(LOOK + 1):-1].max()
+    res['Precio_NH250'] = ((Cf.iloc[-1] >= C.iloc[-(LOOK + 1):-1].max()) & enough).astype(int)
+    res['Pct_Max52s'] = (Cf.iloc[-1] / H.iloc[-252:].max() - 1) * 100
+    res['RS_NH_antes_precio'] = ((res.RS_NH250 == 1) & (res.Precio_NH250 == 0)).astype(int)
+    # técnicos (solo filtros opcionales: no entran en el RS)
+    res['ADR'] = ((H / L).iloc[-20:].mean() - 1) * 100
+    res['DolarVol_M'] = (C * V).iloc[-50:].mean() / 1e6
+    for n in (21, 50): res[f'EMA{n}'] = Cf.ewm(span=n, adjust=False).mean().iloc[-1]
+    for n in (50, 200): res[f'SMA{n}'] = Cf.rolling(n).mean().iloc[-1]
+    res['Sobre_EMA21'] = (res.Precio > res.EMA21).astype(int)
+    res['Sobre_EMA50'] = (res.Precio > res.EMA50).astype(int)
+    # corrección: desde el máximo de 60 sesiones del SPX
+    b60 = b.iloc[-60:]; pk = b60.idxmax(); dd = b.iloc[-1] / b60.max() - 1
+    res['Ret_desde_pico_SPX'] = (Cf.iloc[-1] / Cf.loc[pk] - 1) * 100
+    res['Rel_desde_pico_SPX'] = res.Ret_desde_pico_SPX - dd * 100
+    # clasificación
+    res = res.join(clas.set_index('Ticker')[['Sector', 'Industry']], how='left')
+    res.index.name = 'Ticker'
+    meta = {'fecha_datos': str(pd.Timestamp(last).date()), 'benchmark': bench_name,
+            'spx_dd_60': round(float(dd) * 100, 2), 'spx_pico_60': str(pd.Timestamp(pk).date()),
+            'correccion_activa': bool(dd <= CORR_DD), 'acciones': int(len(res))}
+    # ---------------- industrias y sectores: índice equiponderado de acciones líquidas
+    liq = res[(res.Precio >= STUDY_PRICE) & (res.DolarVol_M >= STUDY_DV)].index
+    ret = Cf[liq].pct_change().clip(-0.5, 0.5)
+    grupos = {}
+    for key in ('Industry', 'Sector'):
+        filas = []
+        for g, miembros in res.loc[liq].groupby(key).groups.items():
+            m = list(miembros)
+            if len(m) < MIN_MEMBERS: continue
+            idx = (1 + ret[m].mean(axis=1, skipna=True).fillna(0)).cumprod()
+            gr = idx / b
+            gw = gr.iloc[-(LOOK + 1):]
+            sub = res.loc[m]
+            filas.append({key: g, 'Acciones': len(m),
+                          'RS_Rating_med': sub.RS_Rating.median(), 'RS_Rating_med_20': sub.RS_Rating_20.median(),
+                          'RS_5d': (gr.iloc[-1] / gr.iloc[-6] - 1) * 100, 'RS_20d': (gr.iloc[-1] / gr.iloc[-21] - 1) * 100,
+                          'RS_NH250': int(gr.iloc[-1] >= gw.iloc[:-1].max()), 'RS_Dist_Max': (gr.iloc[-1] / gw.max() - 1) * 100,
+                          'Pct_supera_SPX_5d': sub.Supera_SPX_5d.mean() * 100, 'Pct_supera_SPX_20d': sub.Supera_SPX_20d.mean() * 100,
+                          'Pct_RS80': (sub.RS_Rating >= 80).mean() * 100, 'ADR_med': sub.ADR.median(),
+                          'Rel_desde_pico_SPX': (idx.iloc[-1] / idx.loc[pk] - 1 - dd) * 100})
+        grupos[key] = pd.DataFrame(filas)
+    return res, grupos, meta
+
+def main():
+    t0 = time.time()
+    tick = universo(); print('universo', len(tick))
+    bname, bench = benchmark()
+    px, faltan = descargar(tick)
+    clas = industrias_map(sorted(px.Ticker.unique()))
+    res, grupos, meta = calcular(px, bench, clas, bname)
+    meta.update({'universo': len(tick), 'sin_datos': len(faltan), 'minutos': round((time.time() - t0) / 60, 1),
+                 'generado_utc': dt.datetime.utcnow().strftime('%Y-%m-%d %H:%M')})
+    if meta['acciones'] < 3000:
+        raise SystemExit(f"Solo {meta['acciones']} acciones con datos: no se publica (los archivos de ayer quedan).")
+    res.round(4).to_csv(OUT + 'acciones.csv')
+    grupos['Industry'].round(3).to_csv(OUT + 'industrias.csv', index=False)
+    grupos['Sector'].round(3).to_csv(OUT + 'sectores.csv', index=False)
+    json.dump(meta, open(OUT + 'meta.json', 'w'), indent=1, ensure_ascii=False)
+    print(meta)
+
+if __name__ == '__main__':
+    main()
