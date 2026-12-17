@@ -1,8 +1,11 @@
-"""Motor RS Leo — calcula cada noche la fuerza relativa de todas las acciones de EE.UU., sus industrias y sectores.
+"""Motor RS Leo v2 — calcula cada noche la fuerza relativa de todas las acciones de EE.UU., sus industrias y sectores.
 Salida (carpeta output/):
   acciones.csv     una fila por acción: RS Rating, línea RS (máximos, distancias, 5/20 sesiones), ADR, EMAs, banderas de modo
   industrias.csv   una fila por industria (índice equiponderado de sus acciones líquidas)
   sectores.csv     igual, por sector
+  amplitud.csv     amplitud del mercado (Stockbee, Minervini)
+  v2: Etapa2 (Minervini), VolProm_M (Jeff Sun), Ret_1M y Pct_Ret_1M (Qullamaggie), PA_Dias (Punto Azul v3),
+      grupos con Puesto de 6 meses hoy / hace 3 y 6 semanas (IBD) y RS_NH_1M (Jeff Sun)
   meta.json        fecha de los datos, cuántas acciones se descargaron y cuántas faltaron
 No inventa datos: si una acción no tiene historia suficiente, sus columnas quedan vacías.
 """
@@ -13,7 +16,7 @@ BENCH = '^GSPC'                       # S&P 500 (SPX). Si falla, se usa SPY.
 HIST = '2y'                           # historia descargada
 LOOK = 250                            # ventana de máximos de la línea RS y del precio
 OUT = 'output/'
-STUDY_PRICE, STUDY_DV = 5.0, 5.0      # universo para medir industrias: $5+ y $5M+/día
+STUDY_PRICE, STUDY_DV = 1.0, 1.5      # universo de estudio = scan base de Qullamaggie: precio $1+ y $1.5M+/día
 MIN_MEMBERS = 5
 CORR_DD = -0.05                       # corrección activa si el SPX está 5% o más bajo su máximo de 60 sesiones
 UA = {'User-Agent': 'Mozilla/5.0'}
@@ -161,6 +164,29 @@ def calcular(px, bench, clas, bench_name):
     b60 = b.iloc[-60:]; pk = b60.idxmax(); dd = b.iloc[-1] / b60.max() - 1
     res['Ret_desde_pico_SPX'] = (Cf.iloc[-1] / Cf.loc[pk] - 1) * 100
     res['Rel_desde_pico_SPX'] = res.Ret_desde_pico_SPX - dd * 100
+    # ---- v2: filtro base y modos con fuente
+    # Etapa 2 = Trend Template completo de Minervini
+    s50, s150, s200 = (Cf.rolling(k).mean() for k in (50, 150, 200))
+    lo52 = L.ffill().rolling(252, min_periods=200).min(); hi52 = H.ffill().rolling(252, min_periods=200).max()
+    c, a50, a150, a200 = Cf.iloc[-1], s50.iloc[-1], s150.iloc[-1], s200.iloc[-1]
+    tt = (c > a150) & (c > a200) & (a150 > a200) & (a200 > s200.iloc[-21]) & (a50 > a150) & (a50 > a200) & \
+         (c > a50) & (c >= 1.3 * lo52.iloc[-1]) & (c >= 0.75 * hi52.iloc[-1])
+    res['Etapa2'] = (tt & a200.notna()).astype(int)
+    # volumen promedio en acciones (Jeff Sun: avg volume > 2M)
+    res['VolProm_M'] = V.iloc[-50:].mean() / 1e6
+    # subida de 1 mes y su percentil (Qullamaggie: top 1-3% de 1 mes) dentro de su universo base ($1+, $1.5M+/día)
+    res['Ret_1M'] = (Cf.iloc[-1] / Cf.iloc[-21] - 1) * 100
+    base_q = (res.Precio >= 1) & (res.DolarVol_M >= 1.5) & res.Ret_1M.notna()
+    res['Pct_Ret_1M'] = (res.Ret_1M[base_q].rank(pct=True) * 100).round(2).reindex(res.index)
+    # Punto Azul v3 (indicador RS Punto Azul [Leo] v3.1): línea RS supera su máximo de 252 sesiones,
+    # precio 3-15% bajo su máximo de 252 cierres, sobre su SMA 50 y la SMA 50 sube vs 5 sesiones atrás
+    rs_prev = R.rolling(252, min_periods=252).max().shift(1)
+    px_max = Cf.rolling(252, min_periods=252).max()
+    below = (px_max - Cf) / px_max * 100
+    pa = (R > rs_prev) & (below >= 3) & (below <= 15) & (Cf > s50) & (s50 > s50.shift(5))
+    pa_last = pa.iloc[-61:].values[::-1]                    # fila 0 = hoy
+    first = np.where(pa_last.any(axis=0), pa_last.argmax(axis=0), -1)
+    res['PA_Dias'] = pd.Series(np.where(first >= 0, first, np.nan), index=pa.columns).reindex(res.index)
     # clasificación
     res = res.join(clas.set_index('Ticker')[['Sector', 'Industry']], how='left')
     res.index.name = 'Ticker'
@@ -171,6 +197,9 @@ def calcular(px, bench, clas, bench_name):
     liq = res[(res.Precio >= STUDY_PRICE) & (res.DolarVol_M >= STUDY_DV)].index
     ret = Cf[liq].pct_change().clip(-0.5, 0.5)
     grupos = {}
+    def rs6(gr, lag):
+        i = len(gr) - 1 - lag
+        return (gr.iloc[i] / gr.iloc[i - 126] - 1) * 100 if i - 126 >= 0 else np.nan
     for key in ('Industry', 'Sector'):
         filas = []
         for g, miembros in res.loc[liq].groupby(key).groups.items():
@@ -186,8 +215,15 @@ def calcular(px, bench, clas, bench_name):
                           'RS_NH250': int(gr.iloc[-1] >= gw.iloc[:-1].max()), 'RS_Dist_Max': (gr.iloc[-1] / gw.max() - 1) * 100,
                           'Pct_supera_SPX_5d': sub.Supera_SPX_5d.mean() * 100, 'Pct_supera_SPX_20d': sub.Supera_SPX_20d.mean() * 100,
                           'Pct_RS80': (sub.RS_Rating >= 80).mean() * 100, 'ADR_med': sub.ADR.median(),
-                          'Rel_desde_pico_SPX': (idx.iloc[-1] / idx.loc[pk] - 1 - dd) * 100})
-        grupos[key] = pd.DataFrame(filas)
+                          'Rel_desde_pico_SPX': (idx.iloc[-1] / idx.loc[pk] - 1 - dd) * 100,
+                          'RS_6M': rs6(gr, 0), 'RS_6M_3sem': rs6(gr, 15), 'RS_6M_6sem': rs6(gr, 30),
+                          'RS_NH_1M': int(gr.iloc[-1] >= gr.iloc[-21:-1].max())})
+        df = pd.DataFrame(filas)
+        # IBD: los grupos se ordenan por su desempeño de precio relativo de 6 meses (1 = el mejor)
+        for c_, p_ in (('RS_6M', 'Puesto'), ('RS_6M_3sem', 'Puesto_3sem'), ('RS_6M_6sem', 'Puesto_6sem')):
+            df[p_] = df[c_].rank(ascending=False, method='min')
+        df['Grupos'] = len(df)
+        grupos[key] = df.sort_values('Puesto')
     return res, grupos, meta
 
 
