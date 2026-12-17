@@ -1,0 +1,163 @@
+Periodo 2020-02-27 a 2026-09-22 · 5503 acciones · cada 5 sesiones · 3.6 min
+
+MODOS (exceso vs SPX)
+                                 Modo             Industria   Horizonte          Mercado  Señales  Exceso_promedio_%  Exceso_mediano_%  Gana_al_SPX_%  Gana_+20%_%
+               0 · Base (filtro base)                 Todas 20 sesiones             Todo    23232               1.28             -0.79           47.7         11.3
+               0 · Base (filtro base)                 Todas 20 sesiones SPX sobre SMA200    20816               1.35             -0.78           47.7         11.6
+               0 · Base (filtro base)                 Todas 20 sesiones  SPX bajo SMA200     2416               0.74             -0.95           47.5          8.9
+               0 · Base (filtro base)                 Todas 60 sesiones             Todo    23232               2.97             -2.74           45.8         21.4
+               0 · Base (filtro base)                 Todas 60 sesiones SPX sobre SMA200    20816               2.89             -2.78           45.8         21.5
+               0 · Base (filtro base)                 Todas 60 sesiones  SPX bajo SMA200     2416               3.65             -2.42           45.9         20.8
+               0 · Base (filtro base)    Industria alineada 20 sesiones             Todo    11399               1.53             -0.43           48.8         12.9
+               0 · Base (filtro base)    Industria alineada 20 sesiones SPX sobre SMA200     9745               1.71             -0.43           48.8         13.4
+               0 · Base (filtro base)    Industria alineada 20 sesiones  SPX bajo SMA200     1654               0.44             -0.51           48.9          9.6
+               0 · Base (filtro base)    Industria alineada 60 sesiones             Todo    11399               4.54             -2.20           46.8         23.5
+               0 · Base (filtro base)    Industria alineada 60 sesiones SPX sobre SMA200     9745               4.61             -2.30           46.8         23.8
+               0 · Base (filtro base)    Industria alineada 60 sesiones  SPX bajo SMA200     1654               4.11             -1.43           47.0         21.8
+               0 · Base (filtro base) Industria NO alineada 20 sesiones             Todo    11833               1.05             -1.05           46.6          9.8
+               0 · Base (filtro base) Industria NO alineada 20 sesiones SPX sobre SMA200    11071               1.02             -1.03           46.8         10.0
+               0 · Base (filtro base) Industria NO alineada 20 sesiones  SPX bajo SMA200      762               1.39             -1.38           44.6          7.2
+               0 · Base (filtro base) Industria NO alineada 60 sesiones             Todo    11833               1.45             -3.20           44.9         19.3
+               0 · Base (filtro base) Industria NO alineada 60 sesiones SPX sobre SMA200    11071               1.37             -3.11           45.0         19.4
+               0 · Base (filtro base) Industria NO alineada 60 sesiones  SPX bajo SMA200      762               2.65             -4.02           43.4         18.8
+                    1 · RS Rating 80+                 Todas 20 sesiones             Todo    19411               1.42             -0.85           47.6         12.2
+                    1 · RS Rating 80+                 Todas 20 sesiones SPX sobre SMA200    17051               1.51             -0.82           47.6         12.7
+                    1 · RS Rating 80+                 Todas 20 sesiones  SPX bajo SMA200     2360               0.77             -1.00           47.4          8.9
+                    1 · RS Rating 80+                 Todas 60 sesiones             Todo    19411               3.49             -3.05           45.6         22.7
+                    1 · RS Rating 80+                 Todas 60 sesiones SPX sobre SMA200    17051               3.47             -3.18           45.6         22.9
+                    1 · RS Rating 80+                 Todas 60 sesiones  SPX bajo SMA200     2360               3.66             -2.53           45.7         20.8
+                    1 · RS Rating 80+    Industria alineada 20 sesiones             Todo    10292               1.64             -0.42           48.9         13.4
+                    1 · RS Rating 80+    Industria alineada 20 sesiones SPX sobre SMA200     8663               1.85             -0.40           48.9         14.1
+                    1 · RS Rating 80+    Industria alineada 20 sesiones  SPX bajo SMA200     1629               0.48             -0.43           48.9          9.7
+                    1 · RS Rating 80+    Industria alineada 60 sesiones             Todo    10292               4.98             -1.98           47.2         24.4
+                    1 · RS Rating 80+    Industria alineada 60 sesiones SPX sobre SMA200     8663               5.13             -2.10           47.3         24.9
+                    1 · RS Rating 80+    Industria alineada 60 sesiones  SPX bajo SMA200     1629               4.18             -1.44           47.0         21.9
+                    1 · RS Rating 80+ Industria NO alineada 20 sesiones             Todo     9119               1.17             -1.25           46.2         10.9
+                    1 · RS Rating 80+ Industria NO alineada 20 sesiones SPX sobre SMA200     8388               1.15             -1.20           46.4         11.3
+                    1 · RS Rating 80+ Industria NO alineada 20 sesiones  SPX bajo SMA200      731               1.41             -1.74           43.9          7.3
+                    1 · RS Rating 80+ Industria NO alineada 60 sesiones             Todo     9119               1.81             -4.17           43.8         20.6
+                    1 · RS Rating 80+ Industria NO alineada 60 sesiones SPX sobre SMA200     8388               1.75             -4.12           43.9         20.9
+                    1 · RS Rating 80+ Industria NO alineada 60 sesiones  SPX bajo SMA200      731               2.50             -4.56           43.0         18.2
+            2 · RS Máx. 250 (≤5 días)                 Todas 20 sesiones             Todo     8346               1.32             -0.91           47.3         12.3
+            2 · RS Máx. 250 (≤5 días)                 Todas 20 sesiones SPX sobre SMA200     7119               1.47             -0.78           47.6         12.9
+            2 · RS Máx. 250 (≤5 días)                 Todas 20 sesiones  SPX bajo SMA200     1227               0.41             -1.84           45.6          9.0
+            2 · RS Máx. 250 (≤5 días)                 Todas 60 sesiones             Todo     8346               3.41             -2.61           46.0         22.1
+            2 · RS Máx. 250 (≤5 días)                 Todas 60 sesiones SPX sobre SMA200     7119               3.19             -2.71           46.0         22.3
+            2 · RS Máx. 250 (≤5 días)                 Todas 60 sesiones  SPX bajo SMA200     1227               4.70             -2.21           46.3         20.8
+            2 · RS Máx. 250 (≤5 días)    Industria alineada 20 sesiones             Todo     4735               1.22             -0.79           48.0         13.4
+            2 · RS Máx. 250 (≤5 días)    Industria alineada 20 sesiones SPX sobre SMA200     3824               1.67             -0.49           48.7         14.3
+            2 · RS Máx. 250 (≤5 días)    Industria alineada 20 sesiones  SPX bajo SMA200      911              -0.64             -2.07           45.0          9.9
+            2 · RS Máx. 250 (≤5 días)    Industria alineada 60 sesiones             Todo     4735               4.57             -2.13           46.8         23.4
+            2 · RS Máx. 250 (≤5 días)    Industria alineada 60 sesiones SPX sobre SMA200     3824               4.55             -2.31           46.8         23.9
+            2 · RS Máx. 250 (≤5 días)    Industria alineada 60 sesiones  SPX bajo SMA200      911               4.69             -1.64           47.1         21.1
+            2 · RS Máx. 250 (≤5 días) Industria NO alineada 20 sesiones             Todo     3611               1.44             -1.03           46.5         10.9
+            2 · RS Máx. 250 (≤5 días) Industria NO alineada 20 sesiones SPX sobre SMA200     3295               1.25             -0.96           46.4         11.4
+            2 · RS Máx. 250 (≤5 días) Industria NO alineada 20 sesiones  SPX bajo SMA200      316               3.44             -1.25           47.2          6.6
+            2 · RS Máx. 250 (≤5 días) Industria NO alineada 60 sesiones             Todo     3611               1.90             -3.19           44.9         20.4
+            2 · RS Máx. 250 (≤5 días) Industria NO alineada 60 sesiones SPX sobre SMA200     3295               1.62             -3.14           45.0         20.4
+            2 · RS Máx. 250 (≤5 días) Industria NO alineada 60 sesiones  SPX bajo SMA200      316               4.75             -3.72           44.0         19.9
+           2a · … antes que el precio                 Todas 20 sesiones             Todo     5450               1.27             -0.83           47.5         12.1
+           2a · … antes que el precio                 Todas 20 sesiones SPX sobre SMA200     4554               1.60             -0.68           47.8         12.7
+           2a · … antes que el precio                 Todas 20 sesiones  SPX bajo SMA200      896              -0.40             -1.45           46.1          8.9
+           2a · … antes que el precio                 Todas 60 sesiones             Todo     5450               3.77             -2.61           46.1         22.2
+           2a · … antes que el precio                 Todas 60 sesiones SPX sobre SMA200     4554               3.65             -2.78           46.0         22.4
+           2a · … antes que el precio                 Todas 60 sesiones  SPX bajo SMA200      896               4.37             -2.18           46.7         21.5
+           2a · … antes que el precio    Industria alineada 20 sesiones             Todo     3078               1.38             -0.68           48.1         13.0
+           2a · … antes que el precio    Industria alineada 20 sesiones SPX sobre SMA200     2437               1.84             -0.42           48.7         13.8
+           2a · … antes que el precio    Industria alineada 20 sesiones  SPX bajo SMA200      641              -0.37             -1.55           46.0          9.8
+           2a · … antes que el precio    Industria alineada 60 sesiones             Todo     3078               4.98             -2.18           46.9         23.7
+           2a · … antes que el precio    Industria alineada 60 sesiones SPX sobre SMA200     2437               4.99             -2.21           46.9         24.1
+           2a · … antes que el precio    Industria alineada 60 sesiones  SPX bajo SMA200      641               4.97             -2.13           47.0         22.2
+           2a · … antes que el precio Industria NO alineada 20 sesiones             Todo     2372               1.12             -1.02           46.8         10.9
+           2a · … antes que el precio Industria NO alineada 20 sesiones SPX sobre SMA200     2117               1.31             -0.93           46.9         11.4
+           2a · … antes que el precio Industria NO alineada 20 sesiones  SPX bajo SMA200      255              -0.47             -1.29           46.3          6.7
+           2a · … antes que el precio Industria NO alineada 60 sesiones             Todo     2372               2.19             -3.15           45.1         20.3
+           2a · … antes que el precio Industria NO alineada 60 sesiones SPX sobre SMA200     2117               2.10             -3.16           45.0         20.3
+           2a · … antes que el precio Industria NO alineada 60 sesiones  SPX bajo SMA200      255               2.87             -2.56           45.9         20.0
+         2b · … con el precio en máx.                 Todas 20 sesiones             Todo     2896               1.40             -1.08           46.9         12.8
+         2b · … con el precio en máx.                 Todas 20 sesiones SPX sobre SMA200     2565               1.25             -0.86           47.3         13.3
+         2b · … con el precio en máx.                 Todas 20 sesiones  SPX bajo SMA200      331               2.58             -3.14           44.1          9.4
+         2b · … con el precio en máx.                 Todas 60 sesiones             Todo     2896               2.75             -2.62           45.8         21.8
+         2b · … con el precio en máx.                 Todas 60 sesiones SPX sobre SMA200     2565               2.38             -2.67           45.9         22.2
+         2b · … con el precio en máx.                 Todas 60 sesiones  SPX bajo SMA200      331               5.60             -2.21           45.3         18.7
+         2b · … con el precio en máx.    Industria alineada 20 sesiones             Todo     1657               0.92             -1.10           47.7         14.2
+         2b · … con el precio en máx.    Industria alineada 20 sesiones SPX sobre SMA200     1387               1.35             -0.68           48.7         15.0
+         2b · … con el precio en máx.    Industria alineada 20 sesiones  SPX bajo SMA200      270              -1.30             -3.40           42.6         10.0
+         2b · … con el precio en máx.    Industria alineada 60 sesiones             Todo     1657               3.81             -2.05           46.7         22.7
+         2b · … con el precio en máx.    Industria alineada 60 sesiones SPX sobre SMA200     1387               3.77             -2.33           46.6         23.5
+         2b · … con el precio en máx.    Industria alineada 60 sesiones  SPX bajo SMA200      270               4.02             -1.36           47.4         18.5
+         2b · … con el precio en máx. Industria NO alineada 20 sesiones             Todo     1239               2.05             -1.07           45.8         11.1
+         2b · … con el precio en máx. Industria NO alineada 20 sesiones SPX sobre SMA200     1178               1.13             -1.09           45.6         11.3
+         2b · … con el precio en máx. Industria NO alineada 20 sesiones  SPX bajo SMA200       61              19.77              0.61           50.8          6.6
+         2b · … con el precio en máx. Industria NO alineada 60 sesiones             Todo     1239               1.34             -3.37           44.6         20.6
+         2b · … con el precio en máx. Industria NO alineada 60 sesiones SPX sobre SMA200     1178               0.76             -2.96           45.1         20.6
+         2b · … con el precio en máx. Industria NO alineada 60 sesiones  SPX bajo SMA200       61              12.61             -8.74           36.1         19.7
+3 · Sacudida (Punto Azul v3 ≤5 velas)                 Todas 20 sesiones             Todo      375              -0.50             -0.17           49.3          7.7
+3 · Sacudida (Punto Azul v3 ≤5 velas)                 Todas 20 sesiones SPX sobre SMA200       84               3.85              2.09           58.3         10.7
+3 · Sacudida (Punto Azul v3 ≤5 velas)                 Todas 20 sesiones  SPX bajo SMA200      291              -1.76             -1.22           46.7          6.9
+3 · Sacudida (Punto Azul v3 ≤5 velas)                 Todas 60 sesiones             Todo      375               3.54             -3.56           45.1         20.5
+3 · Sacudida (Punto Azul v3 ≤5 velas)                 Todas 60 sesiones SPX sobre SMA200       84               9.31              3.77           53.6         25.0
+3 · Sacudida (Punto Azul v3 ≤5 velas)                 Todas 60 sesiones  SPX bajo SMA200      291               1.88             -4.44           42.6         19.2
+3 · Sacudida (Punto Azul v3 ≤5 velas)    Industria alineada 20 sesiones             Todo      250              -0.61              0.21           50.8          8.4
+3 · Sacudida (Punto Azul v3 ≤5 velas)    Industria alineada 20 sesiones SPX sobre SMA200       38               4.78              3.24           57.9         10.5
+3 · Sacudida (Punto Azul v3 ≤5 velas)    Industria alineada 20 sesiones  SPX bajo SMA200      212              -1.57             -0.11           49.5          8.0
+3 · Sacudida (Punto Azul v3 ≤5 velas)    Industria alineada 60 sesiones             Todo      250               4.36             -4.14           43.6         21.2
+3 · Sacudida (Punto Azul v3 ≤5 velas)    Industria alineada 60 sesiones SPX sobre SMA200       38              15.52              4.39           57.9         31.6
+3 · Sacudida (Punto Azul v3 ≤5 velas)    Industria alineada 60 sesiones  SPX bajo SMA200      212               2.35             -4.78           41.0         19.3
+3 · Sacudida (Punto Azul v3 ≤5 velas) Industria NO alineada 20 sesiones             Todo      125              -0.29             -1.22           46.4          6.4
+3 · Sacudida (Punto Azul v3 ≤5 velas) Industria NO alineada 20 sesiones SPX sobre SMA200       46               3.09              1.25           58.7         10.9
+3 · Sacudida (Punto Azul v3 ≤5 velas) Industria NO alineada 20 sesiones  SPX bajo SMA200       79              -2.25             -4.58           39.2          3.8
+3 · Sacudida (Punto Azul v3 ≤5 velas) Industria NO alineada 60 sesiones             Todo      125               1.91             -3.11           48.0         19.2
+3 · Sacudida (Punto Azul v3 ≤5 velas) Industria NO alineada 60 sesiones SPX sobre SMA200       46               4.18             -0.26           50.0         19.6
+3 · Sacudida (Punto Azul v3 ≤5 velas) Industria NO alineada 60 sesiones  SPX bajo SMA200       79               0.59             -3.11           46.8         19.0
+       4 · Nuevas Líderes (top 3% 1M)                 Todas 20 sesiones             Todo     2738               1.85             -1.68           46.3         17.0
+       4 · Nuevas Líderes (top 3% 1M)                 Todas 20 sesiones SPX sobre SMA200     2405               1.35             -2.13           45.1         17.5
+       4 · Nuevas Líderes (top 3% 1M)                 Todas 20 sesiones  SPX bajo SMA200      333               5.52              2.52           54.7         13.2
+       4 · Nuevas Líderes (top 3% 1M)                 Todas 60 sesiones             Todo     2738               4.18             -8.54           41.2         24.2
+       4 · Nuevas Líderes (top 3% 1M)                 Todas 60 sesiones SPX sobre SMA200     2405               2.88             -9.96           40.0         24.0
+       4 · Nuevas Líderes (top 3% 1M)                 Todas 60 sesiones  SPX bajo SMA200      333              13.57              0.08           50.2         26.1
+       4 · Nuevas Líderes (top 3% 1M)    Industria alineada 20 sesiones             Todo     1521               1.16             -1.55           47.1         18.5
+       4 · Nuevas Líderes (top 3% 1M)    Industria alineada 20 sesiones SPX sobre SMA200     1307               1.02             -2.10           45.8         19.4
+       4 · Nuevas Líderes (top 3% 1M)    Industria alineada 20 sesiones  SPX bajo SMA200      214               2.04              2.71           55.6         13.1
+       4 · Nuevas Líderes (top 3% 1M)    Industria alineada 60 sesiones             Todo     1521               5.71             -6.93           42.3         25.0
+       4 · Nuevas Líderes (top 3% 1M)    Industria alineada 60 sesiones SPX sobre SMA200     1307               4.11             -9.60           40.4         24.7
+       4 · Nuevas Líderes (top 3% 1M)    Industria alineada 60 sesiones  SPX bajo SMA200      214              15.52              3.47           54.2         26.6
+       4 · Nuevas Líderes (top 3% 1M) Industria NO alineada 20 sesiones             Todo     1217               2.71             -1.95           45.2         15.2
+       4 · Nuevas Líderes (top 3% 1M) Industria NO alineada 20 sesiones SPX sobre SMA200     1098               1.73             -2.16           44.4         15.4
+       4 · Nuevas Líderes (top 3% 1M) Industria NO alineada 20 sesiones  SPX bajo SMA200      119              11.78              2.45           52.9         13.4
+       4 · Nuevas Líderes (top 3% 1M) Industria NO alineada 60 sesiones             Todo     1217               2.26            -10.41           39.9         23.3
+       4 · Nuevas Líderes (top 3% 1M) Industria NO alineada 60 sesiones SPX sobre SMA200     1098               1.42            -10.61           39.5         23.0
+       4 · Nuevas Líderes (top 3% 1M) Industria NO alineada 60 sesiones  SPX bajo SMA200      119              10.05             -5.65           42.9         25.2
+
+INDUSTRIAS (grupo vs SPX según su estado IBD)
+Estado industria   Horizonte          Mercado  Señales  Exceso_promedio_%  Exceso_mediano_%  Gana_al_SPX_%  Gana_+20%_%
+           Líder 20 sesiones             Todo     5205               0.52             -0.08           49.5          3.0
+           Líder 20 sesiones SPX sobre SMA200     4080               0.42             -0.40           47.8          3.4
+           Líder 20 sesiones  SPX bajo SMA200     1125               0.86              1.10           55.7          1.8
+           Líder 60 sesiones             Todo     5205               1.96             -0.92           46.7         12.3
+           Líder 60 sesiones SPX sobre SMA200     4080               1.59             -1.45           44.9         12.5
+           Líder 60 sesiones  SPX bajo SMA200     1125               3.27              0.99           53.2         11.6
+       Emergente 20 sesiones             Todo     2914              -0.24             -0.92           44.9          2.6
+       Emergente 20 sesiones SPX sobre SMA200     2285              -0.24             -0.99           44.5          2.6
+       Emergente 20 sesiones  SPX bajo SMA200      629              -0.24             -0.83           46.1          2.5
+       Emergente 60 sesiones             Todo     2914              -0.16             -1.32           45.0          7.6
+       Emergente 60 sesiones SPX sobre SMA200     2285              -0.64             -1.93           42.9          7.5
+       Emergente 60 sesiones  SPX bajo SMA200      629               1.55              0.49           52.3          7.9
+   Pierde Fuerza 20 sesiones             Todo     3815               0.11             -0.33           47.7          2.0
+   Pierde Fuerza 20 sesiones SPX sobre SMA200     3003              -0.25             -0.78           44.9          1.8
+   Pierde Fuerza 20 sesiones  SPX bajo SMA200      812               1.45              0.94           57.8          2.7
+   Pierde Fuerza 60 sesiones             Todo     3815               0.95             -0.43           48.2          7.7
+   Pierde Fuerza 60 sesiones SPX sobre SMA200     3003              -0.06             -1.22           45.1          6.8
+   Pierde Fuerza 60 sesiones  SPX bajo SMA200      812               4.70              2.58           59.9         11.1
+         Neutral 20 sesiones             Todo    24775              -0.16             -0.49           46.2          0.9
+         Neutral 20 sesiones SPX sobre SMA200    19410              -0.33             -0.72           44.5          0.9
+         Neutral 20 sesiones  SPX bajo SMA200     5365               0.46              0.26           52.3          1.1
+         Neutral 60 sesiones             Todo    24775              -0.47             -1.33           44.3          4.8
+         Neutral 60 sesiones SPX sobre SMA200    19410              -0.92             -1.93           42.0          4.8
+         Neutral 60 sesiones  SPX bajo SMA200     5365               1.19              0.56           52.4          4.8
+          Evitar 20 sesiones             Todo     4254              -0.91             -1.28           43.0          2.4
+          Evitar 20 sesiones SPX sobre SMA200     3335              -1.59             -1.54           40.9          1.5
+          Evitar 20 sesiones  SPX bajo SMA200      919               1.56              0.18           50.8          5.4
+          Evitar 60 sesiones             Todo     4254              -2.71             -3.80           38.3          6.6
+          Evitar 60 sesiones SPX sobre SMA200     3335              -3.87             -4.46           35.9          5.5
+          Evitar 60 sesiones  SPX bajo SMA200      919               1.50             -1.00           47.0         10.2
