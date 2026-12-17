@@ -190,6 +190,43 @@ def calcular(px, bench, clas, bench_name):
         grupos[key] = pd.DataFrame(filas)
     return res, grupos, meta
 
+
+def amplitud(px, n=30):
+    """Amplitud del mercado (acciones líquidas $5+ y $5M+/día), una fila por sesión, las últimas n.
+    Stockbee (Pradeep Bonde): suben/caen 4%+ en el día CON volumen mayor que ayer (y 100k+), ratio de 10 días,
+    suben/caen 25%+ en un mes (20 sesiones) y en un trimestre (65 sesiones).
+    Minervini: % que cumple la plantilla de tendencia completa. Más % sobre SMA 50."""
+    C = px.pivot(index='Date', columns='Ticker', values='Close').sort_index()
+    H = px.pivot(index='Date', columns='Ticker', values='High').reindex(C.index)
+    L = px.pivot(index='Date', columns='Ticker', values='Low').reindex(C.index)
+    V = px.pivot(index='Date', columns='Ticker', values='Volume').reindex(C.index)
+    liq = (C >= STUDY_PRICE) & ((C * V).rolling(50, min_periods=20).mean() / 1e6 >= STUDY_DV)
+    ch1 = C / C.shift(1) - 1
+    volok = (V > V.shift(1)) & (V >= 100000)
+    up4 = liq & (ch1 >= 0.04) & volok
+    dn4 = liq & (ch1 <= -0.04) & volok
+    m20 = C / C.shift(20) - 1; m65 = C / C.shift(65) - 1
+    s50, s150, s200 = (C.rolling(k, min_periods=k).mean() for k in (50, 150, 200))
+    lo52 = L.rolling(252, min_periods=200).min(); hi52 = H.rolling(252, min_periods=200).max()
+    tt = (C > s150) & (C > s200) & (s150 > s200) & (s200 > s200.shift(20)) & (s50 > s150) & (s50 > s200) & \
+         (C > s50) & (C >= 1.3 * lo52) & (C >= 0.75 * hi52)
+    hasma = s200.notna()
+    nliq = liq.sum(axis=1)
+    u4, d4 = up4.sum(axis=1), dn4.sum(axis=1)
+    out = pd.DataFrame({
+        'Universo': nliq,
+        'Sube4': u4, 'Baja4': d4,
+        'Ratio_4_10d': (u4.rolling(10).sum() / d4.rolling(10).sum().replace(0, np.nan)).round(2),
+        'Sube25_mes': (liq & (m20 >= .25)).sum(axis=1), 'Baja25_mes': (liq & (m20 <= -.25)).sum(axis=1),
+        'Sube25_trim': (liq & (m65 >= .25)).sum(axis=1), 'Baja25_trim': (liq & (m65 <= -.25)).sum(axis=1),
+        'Pct_Tendencia': ((liq & tt).sum(axis=1) / (liq & hasma).sum(axis=1).replace(0, np.nan) * 100).round(1),
+        'Pct_SMA50': ((liq & (C > s50)).sum(axis=1) / (liq & s50.notna()).sum(axis=1).replace(0, np.nan) * 100).round(1),
+    })
+    out['Ratio_trim'] = (out.Sube25_trim / out.Baja25_trim.replace(0, np.nan)).round(2)
+    out = out.iloc[-n:][::-1]
+    out.index = [str(pd.Timestamp(d).date()) for d in out.index]; out.index.name = 'Fecha'
+    return out
+
 def main():
     t0 = time.time()
     tick = universo(); print('universo', len(tick))
@@ -204,6 +241,7 @@ def main():
     res.round(4).to_csv(OUT + 'acciones.csv')
     grupos['Industry'].round(3).to_csv(OUT + 'industrias.csv', index=False)
     grupos['Sector'].round(3).to_csv(OUT + 'sectores.csv', index=False)
+    amplitud(px).to_csv(OUT + 'amplitud.csv')
     json.dump(meta, open(OUT + 'meta.json', 'w'), indent=1, ensure_ascii=False)
     print(meta)
 
