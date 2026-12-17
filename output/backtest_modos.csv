@@ -1,127 +1,209 @@
 Modo,Industria,Horizonte,Mercado,Señales,Exceso_promedio_%,Exceso_mediano_%,Gana_al_SPX_%,Gana_+20%_%
-0 · Base (filtro base),Todas,20 sesiones,Todo,23232,1.28,-0.79,47.7,11.3
-0 · Base (filtro base),Todas,20 sesiones,SPX sobre SMA200,20816,1.35,-0.78,47.7,11.6
-0 · Base (filtro base),Todas,20 sesiones,SPX bajo SMA200,2416,0.74,-0.95,47.5,8.9
-0 · Base (filtro base),Todas,60 sesiones,Todo,23232,2.97,-2.74,45.8,21.4
-0 · Base (filtro base),Todas,60 sesiones,SPX sobre SMA200,20816,2.89,-2.78,45.8,21.5
-0 · Base (filtro base),Todas,60 sesiones,SPX bajo SMA200,2416,3.65,-2.42,45.9,20.8
-0 · Base (filtro base),Industria alineada,20 sesiones,Todo,11399,1.53,-0.43,48.8,12.9
-0 · Base (filtro base),Industria alineada,20 sesiones,SPX sobre SMA200,9745,1.71,-0.43,48.8,13.4
-0 · Base (filtro base),Industria alineada,20 sesiones,SPX bajo SMA200,1654,0.44,-0.51,48.9,9.6
-0 · Base (filtro base),Industria alineada,60 sesiones,Todo,11399,4.54,-2.2,46.8,23.5
-0 · Base (filtro base),Industria alineada,60 sesiones,SPX sobre SMA200,9745,4.61,-2.3,46.8,23.8
-0 · Base (filtro base),Industria alineada,60 sesiones,SPX bajo SMA200,1654,4.11,-1.43,47.0,21.8
-0 · Base (filtro base),Industria NO alineada,20 sesiones,Todo,11833,1.05,-1.05,46.6,9.8
-0 · Base (filtro base),Industria NO alineada,20 sesiones,SPX sobre SMA200,11071,1.02,-1.03,46.8,10.0
-0 · Base (filtro base),Industria NO alineada,20 sesiones,SPX bajo SMA200,762,1.39,-1.38,44.6,7.2
-0 · Base (filtro base),Industria NO alineada,60 sesiones,Todo,11833,1.45,-3.2,44.9,19.3
-0 · Base (filtro base),Industria NO alineada,60 sesiones,SPX sobre SMA200,11071,1.37,-3.11,45.0,19.4
-0 · Base (filtro base),Industria NO alineada,60 sesiones,SPX bajo SMA200,762,2.65,-4.02,43.4,18.8
-1 · RS Rating 80+,Todas,20 sesiones,Todo,19411,1.42,-0.85,47.6,12.2
-1 · RS Rating 80+,Todas,20 sesiones,SPX sobre SMA200,17051,1.51,-0.82,47.6,12.7
-1 · RS Rating 80+,Todas,20 sesiones,SPX bajo SMA200,2360,0.77,-1.0,47.4,8.9
-1 · RS Rating 80+,Todas,60 sesiones,Todo,19411,3.49,-3.05,45.6,22.7
-1 · RS Rating 80+,Todas,60 sesiones,SPX sobre SMA200,17051,3.47,-3.18,45.6,22.9
-1 · RS Rating 80+,Todas,60 sesiones,SPX bajo SMA200,2360,3.66,-2.53,45.7,20.8
-1 · RS Rating 80+,Industria alineada,20 sesiones,Todo,10292,1.64,-0.42,48.9,13.4
-1 · RS Rating 80+,Industria alineada,20 sesiones,SPX sobre SMA200,8663,1.85,-0.4,48.9,14.1
-1 · RS Rating 80+,Industria alineada,20 sesiones,SPX bajo SMA200,1629,0.48,-0.43,48.9,9.7
-1 · RS Rating 80+,Industria alineada,60 sesiones,Todo,10292,4.98,-1.98,47.2,24.4
-1 · RS Rating 80+,Industria alineada,60 sesiones,SPX sobre SMA200,8663,5.13,-2.1,47.3,24.9
-1 · RS Rating 80+,Industria alineada,60 sesiones,SPX bajo SMA200,1629,4.18,-1.44,47.0,21.9
-1 · RS Rating 80+,Industria NO alineada,20 sesiones,Todo,9119,1.17,-1.25,46.2,10.9
-1 · RS Rating 80+,Industria NO alineada,20 sesiones,SPX sobre SMA200,8388,1.15,-1.2,46.4,11.3
-1 · RS Rating 80+,Industria NO alineada,20 sesiones,SPX bajo SMA200,731,1.41,-1.74,43.9,7.3
-1 · RS Rating 80+,Industria NO alineada,60 sesiones,Todo,9119,1.81,-4.17,43.8,20.6
-1 · RS Rating 80+,Industria NO alineada,60 sesiones,SPX sobre SMA200,8388,1.75,-4.12,43.9,20.9
-1 · RS Rating 80+,Industria NO alineada,60 sesiones,SPX bajo SMA200,731,2.5,-4.56,43.0,18.2
-2 · RS Máx. 250 (≤5 días),Todas,20 sesiones,Todo,8346,1.32,-0.91,47.3,12.3
-2 · RS Máx. 250 (≤5 días),Todas,20 sesiones,SPX sobre SMA200,7119,1.47,-0.78,47.6,12.9
-2 · RS Máx. 250 (≤5 días),Todas,20 sesiones,SPX bajo SMA200,1227,0.41,-1.84,45.6,9.0
-2 · RS Máx. 250 (≤5 días),Todas,60 sesiones,Todo,8346,3.41,-2.61,46.0,22.1
-2 · RS Máx. 250 (≤5 días),Todas,60 sesiones,SPX sobre SMA200,7119,3.19,-2.71,46.0,22.3
-2 · RS Máx. 250 (≤5 días),Todas,60 sesiones,SPX bajo SMA200,1227,4.7,-2.21,46.3,20.8
-2 · RS Máx. 250 (≤5 días),Industria alineada,20 sesiones,Todo,4735,1.22,-0.79,48.0,13.4
-2 · RS Máx. 250 (≤5 días),Industria alineada,20 sesiones,SPX sobre SMA200,3824,1.67,-0.49,48.7,14.3
-2 · RS Máx. 250 (≤5 días),Industria alineada,20 sesiones,SPX bajo SMA200,911,-0.64,-2.07,45.0,9.9
-2 · RS Máx. 250 (≤5 días),Industria alineada,60 sesiones,Todo,4735,4.57,-2.13,46.8,23.4
-2 · RS Máx. 250 (≤5 días),Industria alineada,60 sesiones,SPX sobre SMA200,3824,4.55,-2.31,46.8,23.9
-2 · RS Máx. 250 (≤5 días),Industria alineada,60 sesiones,SPX bajo SMA200,911,4.69,-1.64,47.1,21.1
-2 · RS Máx. 250 (≤5 días),Industria NO alineada,20 sesiones,Todo,3611,1.44,-1.03,46.5,10.9
-2 · RS Máx. 250 (≤5 días),Industria NO alineada,20 sesiones,SPX sobre SMA200,3295,1.25,-0.96,46.4,11.4
-2 · RS Máx. 250 (≤5 días),Industria NO alineada,20 sesiones,SPX bajo SMA200,316,3.44,-1.25,47.2,6.6
-2 · RS Máx. 250 (≤5 días),Industria NO alineada,60 sesiones,Todo,3611,1.9,-3.19,44.9,20.4
-2 · RS Máx. 250 (≤5 días),Industria NO alineada,60 sesiones,SPX sobre SMA200,3295,1.62,-3.14,45.0,20.4
-2 · RS Máx. 250 (≤5 días),Industria NO alineada,60 sesiones,SPX bajo SMA200,316,4.75,-3.72,44.0,19.9
-2a · … antes que el precio,Todas,20 sesiones,Todo,5450,1.27,-0.83,47.5,12.1
-2a · … antes que el precio,Todas,20 sesiones,SPX sobre SMA200,4554,1.6,-0.68,47.8,12.7
-2a · … antes que el precio,Todas,20 sesiones,SPX bajo SMA200,896,-0.4,-1.45,46.1,8.9
-2a · … antes que el precio,Todas,60 sesiones,Todo,5450,3.77,-2.61,46.1,22.2
-2a · … antes que el precio,Todas,60 sesiones,SPX sobre SMA200,4554,3.65,-2.78,46.0,22.4
-2a · … antes que el precio,Todas,60 sesiones,SPX bajo SMA200,896,4.37,-2.18,46.7,21.5
-2a · … antes que el precio,Industria alineada,20 sesiones,Todo,3078,1.38,-0.68,48.1,13.0
-2a · … antes que el precio,Industria alineada,20 sesiones,SPX sobre SMA200,2437,1.84,-0.42,48.7,13.8
-2a · … antes que el precio,Industria alineada,20 sesiones,SPX bajo SMA200,641,-0.37,-1.55,46.0,9.8
-2a · … antes que el precio,Industria alineada,60 sesiones,Todo,3078,4.98,-2.18,46.9,23.7
-2a · … antes que el precio,Industria alineada,60 sesiones,SPX sobre SMA200,2437,4.99,-2.21,46.9,24.1
-2a · … antes que el precio,Industria alineada,60 sesiones,SPX bajo SMA200,641,4.97,-2.13,47.0,22.2
-2a · … antes que el precio,Industria NO alineada,20 sesiones,Todo,2372,1.12,-1.02,46.8,10.9
-2a · … antes que el precio,Industria NO alineada,20 sesiones,SPX sobre SMA200,2117,1.31,-0.93,46.9,11.4
-2a · … antes que el precio,Industria NO alineada,20 sesiones,SPX bajo SMA200,255,-0.47,-1.29,46.3,6.7
-2a · … antes que el precio,Industria NO alineada,60 sesiones,Todo,2372,2.19,-3.15,45.1,20.3
-2a · … antes que el precio,Industria NO alineada,60 sesiones,SPX sobre SMA200,2117,2.1,-3.16,45.0,20.3
-2a · … antes que el precio,Industria NO alineada,60 sesiones,SPX bajo SMA200,255,2.87,-2.56,45.9,20.0
-2b · … con el precio en máx.,Todas,20 sesiones,Todo,2896,1.4,-1.08,46.9,12.8
-2b · … con el precio en máx.,Todas,20 sesiones,SPX sobre SMA200,2565,1.25,-0.86,47.3,13.3
-2b · … con el precio en máx.,Todas,20 sesiones,SPX bajo SMA200,331,2.58,-3.14,44.1,9.4
-2b · … con el precio en máx.,Todas,60 sesiones,Todo,2896,2.75,-2.62,45.8,21.8
-2b · … con el precio en máx.,Todas,60 sesiones,SPX sobre SMA200,2565,2.38,-2.67,45.9,22.2
-2b · … con el precio en máx.,Todas,60 sesiones,SPX bajo SMA200,331,5.6,-2.21,45.3,18.7
-2b · … con el precio en máx.,Industria alineada,20 sesiones,Todo,1657,0.92,-1.1,47.7,14.2
-2b · … con el precio en máx.,Industria alineada,20 sesiones,SPX sobre SMA200,1387,1.35,-0.68,48.7,15.0
-2b · … con el precio en máx.,Industria alineada,20 sesiones,SPX bajo SMA200,270,-1.3,-3.4,42.6,10.0
-2b · … con el precio en máx.,Industria alineada,60 sesiones,Todo,1657,3.81,-2.05,46.7,22.7
-2b · … con el precio en máx.,Industria alineada,60 sesiones,SPX sobre SMA200,1387,3.77,-2.33,46.6,23.5
-2b · … con el precio en máx.,Industria alineada,60 sesiones,SPX bajo SMA200,270,4.02,-1.36,47.4,18.5
-2b · … con el precio en máx.,Industria NO alineada,20 sesiones,Todo,1239,2.05,-1.07,45.8,11.1
-2b · … con el precio en máx.,Industria NO alineada,20 sesiones,SPX sobre SMA200,1178,1.13,-1.09,45.6,11.3
-2b · … con el precio en máx.,Industria NO alineada,20 sesiones,SPX bajo SMA200,61,19.77,0.61,50.8,6.6
-2b · … con el precio en máx.,Industria NO alineada,60 sesiones,Todo,1239,1.34,-3.37,44.6,20.6
-2b · … con el precio en máx.,Industria NO alineada,60 sesiones,SPX sobre SMA200,1178,0.76,-2.96,45.1,20.6
-2b · … con el precio en máx.,Industria NO alineada,60 sesiones,SPX bajo SMA200,61,12.61,-8.74,36.1,19.7
-3 · Sacudida (Punto Azul v3 ≤5 velas),Todas,20 sesiones,Todo,375,-0.5,-0.17,49.3,7.7
-3 · Sacudida (Punto Azul v3 ≤5 velas),Todas,20 sesiones,SPX sobre SMA200,84,3.85,2.09,58.3,10.7
-3 · Sacudida (Punto Azul v3 ≤5 velas),Todas,20 sesiones,SPX bajo SMA200,291,-1.76,-1.22,46.7,6.9
-3 · Sacudida (Punto Azul v3 ≤5 velas),Todas,60 sesiones,Todo,375,3.54,-3.56,45.1,20.5
-3 · Sacudida (Punto Azul v3 ≤5 velas),Todas,60 sesiones,SPX sobre SMA200,84,9.31,3.77,53.6,25.0
-3 · Sacudida (Punto Azul v3 ≤5 velas),Todas,60 sesiones,SPX bajo SMA200,291,1.88,-4.44,42.6,19.2
-3 · Sacudida (Punto Azul v3 ≤5 velas),Industria alineada,20 sesiones,Todo,250,-0.61,0.21,50.8,8.4
-3 · Sacudida (Punto Azul v3 ≤5 velas),Industria alineada,20 sesiones,SPX sobre SMA200,38,4.78,3.24,57.9,10.5
-3 · Sacudida (Punto Azul v3 ≤5 velas),Industria alineada,20 sesiones,SPX bajo SMA200,212,-1.57,-0.11,49.5,8.0
-3 · Sacudida (Punto Azul v3 ≤5 velas),Industria alineada,60 sesiones,Todo,250,4.36,-4.14,43.6,21.2
-3 · Sacudida (Punto Azul v3 ≤5 velas),Industria alineada,60 sesiones,SPX sobre SMA200,38,15.52,4.39,57.9,31.6
-3 · Sacudida (Punto Azul v3 ≤5 velas),Industria alineada,60 sesiones,SPX bajo SMA200,212,2.35,-4.78,41.0,19.3
-3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO alineada,20 sesiones,Todo,125,-0.29,-1.22,46.4,6.4
-3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO alineada,20 sesiones,SPX sobre SMA200,46,3.09,1.25,58.7,10.9
-3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO alineada,20 sesiones,SPX bajo SMA200,79,-2.25,-4.58,39.2,3.8
-3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO alineada,60 sesiones,Todo,125,1.91,-3.11,48.0,19.2
-3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO alineada,60 sesiones,SPX sobre SMA200,46,4.18,-0.26,50.0,19.6
-3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO alineada,60 sesiones,SPX bajo SMA200,79,0.59,-3.11,46.8,19.0
-4 · Nuevas Líderes (top 3% 1M),Todas,20 sesiones,Todo,2738,1.85,-1.68,46.3,17.0
-4 · Nuevas Líderes (top 3% 1M),Todas,20 sesiones,SPX sobre SMA200,2405,1.35,-2.13,45.1,17.5
-4 · Nuevas Líderes (top 3% 1M),Todas,20 sesiones,SPX bajo SMA200,333,5.52,2.52,54.7,13.2
-4 · Nuevas Líderes (top 3% 1M),Todas,60 sesiones,Todo,2738,4.18,-8.54,41.2,24.2
-4 · Nuevas Líderes (top 3% 1M),Todas,60 sesiones,SPX sobre SMA200,2405,2.88,-9.96,40.0,24.0
-4 · Nuevas Líderes (top 3% 1M),Todas,60 sesiones,SPX bajo SMA200,333,13.57,0.08,50.2,26.1
-4 · Nuevas Líderes (top 3% 1M),Industria alineada,20 sesiones,Todo,1521,1.16,-1.55,47.1,18.5
-4 · Nuevas Líderes (top 3% 1M),Industria alineada,20 sesiones,SPX sobre SMA200,1307,1.02,-2.1,45.8,19.4
-4 · Nuevas Líderes (top 3% 1M),Industria alineada,20 sesiones,SPX bajo SMA200,214,2.04,2.71,55.6,13.1
-4 · Nuevas Líderes (top 3% 1M),Industria alineada,60 sesiones,Todo,1521,5.71,-6.93,42.3,25.0
-4 · Nuevas Líderes (top 3% 1M),Industria alineada,60 sesiones,SPX sobre SMA200,1307,4.11,-9.6,40.4,24.7
-4 · Nuevas Líderes (top 3% 1M),Industria alineada,60 sesiones,SPX bajo SMA200,214,15.52,3.47,54.2,26.6
-4 · Nuevas Líderes (top 3% 1M),Industria NO alineada,20 sesiones,Todo,1217,2.71,-1.95,45.2,15.2
-4 · Nuevas Líderes (top 3% 1M),Industria NO alineada,20 sesiones,SPX sobre SMA200,1098,1.73,-2.16,44.4,15.4
-4 · Nuevas Líderes (top 3% 1M),Industria NO alineada,20 sesiones,SPX bajo SMA200,119,11.78,2.45,52.9,13.4
-4 · Nuevas Líderes (top 3% 1M),Industria NO alineada,60 sesiones,Todo,1217,2.26,-10.41,39.9,23.3
-4 · Nuevas Líderes (top 3% 1M),Industria NO alineada,60 sesiones,SPX sobre SMA200,1098,1.42,-10.61,39.5,23.0
-4 · Nuevas Líderes (top 3% 1M),Industria NO alineada,60 sesiones,SPX bajo SMA200,119,10.05,-5.65,42.9,25.2
+0 · Base (filtro base),Todas,20 sesiones,Todo,23398,1.3,-0.72,48.0,11.2
+0 · Base (filtro base),Todas,20 sesiones,SPX sobre SMA200,21017,1.38,-0.65,48.1,11.5
+0 · Base (filtro base),Todas,20 sesiones,SPX bajo SMA200,2381,0.59,-1.12,46.8,8.7
+0 · Base (filtro base),Todas,60 sesiones,Todo,23398,3.11,-2.59,46.0,21.3
+0 · Base (filtro base),Todas,60 sesiones,SPX sobre SMA200,21017,2.99,-2.62,46.1,21.3
+0 · Base (filtro base),Todas,60 sesiones,SPX bajo SMA200,2381,4.16,-2.41,45.4,21.0
+0 · Base (filtro base),Industria Líder o Emergente,20 sesiones,Todo,11556,1.69,-0.38,49.1,12.6
+0 · Base (filtro base),Industria Líder o Emergente,20 sesiones,SPX sobre SMA200,9957,1.89,-0.31,49.3,13.2
+0 · Base (filtro base),Industria Líder o Emergente,20 sesiones,SPX bajo SMA200,1599,0.48,-0.78,47.7,9.4
+0 · Base (filtro base),Industria Líder o Emergente,60 sesiones,Todo,11556,4.63,-2.11,46.9,23.3
+0 · Base (filtro base),Industria Líder o Emergente,60 sesiones,SPX sobre SMA200,9957,4.62,-2.16,47.0,23.6
+0 · Base (filtro base),Industria Líder o Emergente,60 sesiones,SPX bajo SMA200,1599,4.73,-1.97,46.1,21.8
+0 · Base (filtro base),Industria solo Líder,20 sesiones,Todo,8862,1.9,-0.27,49.5,12.9
+0 · Base (filtro base),Industria solo Líder,20 sesiones,SPX sobre SMA200,7574,2.18,-0.1,49.7,13.5
+0 · Base (filtro base),Industria solo Líder,20 sesiones,SPX bajo SMA200,1288,0.26,-0.78,47.9,8.9
+0 · Base (filtro base),Industria solo Líder,60 sesiones,Todo,8862,5.09,-2.14,46.9,23.9
+0 · Base (filtro base),Industria solo Líder,60 sesiones,SPX sobre SMA200,7574,5.03,-2.08,47.3,24.1
+0 · Base (filtro base),Industria solo Líder,60 sesiones,SPX bajo SMA200,1288,5.46,-2.26,44.7,22.7
+0 · Base (filtro base),Industria NO Líder,20 sesiones,Todo,14536,0.94,-0.93,47.1,10.2
+0 · Base (filtro base),Industria NO Líder,20 sesiones,SPX sobre SMA200,13443,0.94,-0.91,47.3,10.3
+0 · Base (filtro base),Industria NO Líder,20 sesiones,SPX bajo SMA200,1093,0.97,-1.42,45.5,8.4
+0 · Base (filtro base),Industria NO Líder,60 sesiones,Todo,14536,1.9,-2.91,45.5,19.6
+0 · Base (filtro base),Industria NO Líder,60 sesiones,SPX sobre SMA200,13443,1.84,-2.94,45.4,19.7
+0 · Base (filtro base),Industria NO Líder,60 sesiones,SPX bajo SMA200,1093,2.63,-2.69,46.1,19.0
+0 · Base (filtro base),Industria NO alineada,20 sesiones,Todo,11842,0.92,-0.96,47.0,9.8
+0 · Base (filtro base),Industria NO alineada,20 sesiones,SPX sobre SMA200,11060,0.93,-0.91,47.1,10.0
+0 · Base (filtro base),Industria NO alineada,20 sesiones,SPX bajo SMA200,782,0.81,-1.6,44.9,7.3
+0 · Base (filtro base),Industria NO alineada,60 sesiones,Todo,11842,1.63,-3.08,45.1,19.3
+0 · Base (filtro base),Industria NO alineada,60 sesiones,SPX sobre SMA200,11060,1.53,-3.05,45.2,19.2
+0 · Base (filtro base),Industria NO alineada,60 sesiones,SPX bajo SMA200,782,3.0,-3.55,43.9,19.4
+1 · RS Rating 80+,Todas,20 sesiones,Todo,19590,1.46,-0.76,48.0,12.1
+1 · RS Rating 80+,Todas,20 sesiones,SPX sobre SMA200,17278,1.58,-0.71,48.2,12.6
+1 · RS Rating 80+,Todas,20 sesiones,SPX bajo SMA200,2312,0.61,-1.16,46.8,8.8
+1 · RS Rating 80+,Todas,60 sesiones,Todo,19590,3.65,-2.9,45.9,22.6
+1 · RS Rating 80+,Todas,60 sesiones,SPX sobre SMA200,17278,3.58,-3.02,45.9,22.8
+1 · RS Rating 80+,Todas,60 sesiones,SPX bajo SMA200,2312,4.25,-2.45,45.2,21.1
+1 · RS Rating 80+,Industria Líder o Emergente,20 sesiones,Todo,10442,1.84,-0.33,49.2,13.2
+1 · RS Rating 80+,Industria Líder o Emergente,20 sesiones,SPX sobre SMA200,8868,2.08,-0.23,49.5,13.9
+1 · RS Rating 80+,Industria Líder o Emergente,20 sesiones,SPX bajo SMA200,1574,0.48,-0.78,47.6,9.4
+1 · RS Rating 80+,Industria Líder o Emergente,60 sesiones,Todo,10442,5.13,-2.03,47.2,24.3
+1 · RS Rating 80+,Industria Líder o Emergente,60 sesiones,SPX sobre SMA200,8868,5.18,-2.03,47.4,24.7
+1 · RS Rating 80+,Industria Líder o Emergente,60 sesiones,SPX bajo SMA200,1574,4.84,-2.02,46.0,21.9
+1 · RS Rating 80+,Industria solo Líder,20 sesiones,Todo,8130,2.03,-0.26,49.5,13.4
+1 · RS Rating 80+,Industria solo Líder,20 sesiones,SPX sobre SMA200,6863,2.36,-0.08,49.8,14.2
+1 · RS Rating 80+,Industria solo Líder,20 sesiones,SPX bajo SMA200,1267,0.27,-0.78,47.9,8.9
+1 · RS Rating 80+,Industria solo Líder,60 sesiones,Todo,8130,5.57,-1.96,47.3,24.7
+1 · RS Rating 80+,Industria solo Líder,60 sesiones,SPX sobre SMA200,6863,5.56,-1.8,47.8,25.1
+1 · RS Rating 80+,Industria solo Líder,60 sesiones,SPX bajo SMA200,1267,5.6,-2.28,44.7,22.9
+1 · RS Rating 80+,Industria NO Líder,20 sesiones,Todo,11460,1.06,-1.03,47.0,11.2
+1 · RS Rating 80+,Industria NO Líder,20 sesiones,SPX sobre SMA200,10415,1.07,-0.99,47.1,11.5
+1 · RS Rating 80+,Industria NO Líder,20 sesiones,SPX bajo SMA200,1045,1.02,-1.43,45.4,8.6
+1 · RS Rating 80+,Industria NO Líder,60 sesiones,Todo,11460,2.3,-3.64,44.8,21.1
+1 · RS Rating 80+,Industria NO Líder,60 sesiones,SPX sobre SMA200,10415,2.27,-3.72,44.7,21.3
+1 · RS Rating 80+,Industria NO Líder,60 sesiones,SPX bajo SMA200,1045,2.6,-2.77,45.8,18.9
+1 · RS Rating 80+,Industria NO alineada,20 sesiones,Todo,9148,1.04,-1.12,46.6,10.9
+1 · RS Rating 80+,Industria NO alineada,20 sesiones,SPX sobre SMA200,8410,1.05,-1.05,46.8,11.2
+1 · RS Rating 80+,Industria NO alineada,20 sesiones,SPX bajo SMA200,738,0.88,-1.61,44.9,7.5
+1 · RS Rating 80+,Industria NO alineada,60 sesiones,Todo,9148,1.97,-3.84,44.3,20.7
+1 · RS Rating 80+,Industria NO alineada,60 sesiones,SPX sobre SMA200,8410,1.88,-3.88,44.4,20.8
+1 · RS Rating 80+,Industria NO alineada,60 sesiones,SPX bajo SMA200,738,2.98,-3.68,43.5,19.2
+2 · RS Máx. 250 (≤5 días),Todas,20 sesiones,Todo,8422,1.5,-0.83,47.7,12.3
+2 · RS Máx. 250 (≤5 días),Todas,20 sesiones,SPX sobre SMA200,7201,1.67,-0.7,48.0,13.0
+2 · RS Máx. 250 (≤5 días),Todas,20 sesiones,SPX bajo SMA200,1221,0.51,-1.46,45.5,8.8
+2 · RS Máx. 250 (≤5 días),Todas,60 sesiones,Todo,8422,3.69,-2.64,46.1,22.2
+2 · RS Máx. 250 (≤5 días),Todas,60 sesiones,SPX sobre SMA200,7201,3.44,-2.72,46.1,22.4
+2 · RS Máx. 250 (≤5 días),Todas,60 sesiones,SPX bajo SMA200,1221,5.15,-2.2,45.8,21.0
+2 · RS Máx. 250 (≤5 días),Industria Líder o Emergente,20 sesiones,Todo,4825,1.46,-0.71,48.0,13.2
+2 · RS Máx. 250 (≤5 días),Industria Líder o Emergente,20 sesiones,SPX sobre SMA200,3939,1.86,-0.45,48.7,14.1
+2 · RS Máx. 250 (≤5 días),Industria Líder o Emergente,20 sesiones,SPX bajo SMA200,886,-0.31,-1.63,44.9,9.5
+2 · RS Máx. 250 (≤5 días),Industria Líder o Emergente,60 sesiones,Todo,4825,4.52,-2.33,46.7,22.9
+2 · RS Máx. 250 (≤5 días),Industria Líder o Emergente,60 sesiones,SPX sobre SMA200,3939,4.3,-2.54,46.7,23.3
+2 · RS Máx. 250 (≤5 días),Industria Líder o Emergente,60 sesiones,SPX bajo SMA200,886,5.47,-1.53,46.5,21.6
+2 · RS Máx. 250 (≤5 días),Industria solo Líder,20 sesiones,Todo,3577,1.69,-0.96,47.6,13.2
+2 · RS Máx. 250 (≤5 días),Industria solo Líder,20 sesiones,SPX sobre SMA200,2890,2.32,-0.51,48.7,14.3
+2 · RS Máx. 250 (≤5 días),Industria solo Líder,20 sesiones,SPX bajo SMA200,687,-0.99,-2.34,43.4,8.4
+2 · RS Máx. 250 (≤5 días),Industria solo Líder,60 sesiones,Todo,3577,5.19,-2.02,47.0,23.5
+2 · RS Máx. 250 (≤5 días),Industria solo Líder,60 sesiones,SPX sobre SMA200,2890,4.84,-1.96,47.6,23.8
+2 · RS Máx. 250 (≤5 días),Industria solo Líder,60 sesiones,SPX bajo SMA200,687,6.64,-2.17,44.4,22.6
+2 · RS Máx. 250 (≤5 días),Industria NO Líder,20 sesiones,Todo,4845,1.36,-0.8,47.7,11.7
+2 · RS Máx. 250 (≤5 días),Industria NO Líder,20 sesiones,SPX sobre SMA200,4311,1.22,-0.8,47.6,12.0
+2 · RS Máx. 250 (≤5 días),Industria NO Líder,20 sesiones,SPX bajo SMA200,534,2.45,-0.66,48.3,9.2
+2 · RS Máx. 250 (≤5 días),Industria NO Líder,60 sesiones,Todo,4845,2.59,-3.24,45.4,21.3
+2 · RS Máx. 250 (≤5 días),Industria NO Líder,60 sesiones,SPX sobre SMA200,4311,2.51,-3.32,45.1,21.5
+2 · RS Máx. 250 (≤5 días),Industria NO Líder,60 sesiones,SPX bajo SMA200,534,3.23,-2.65,47.6,19.1
+2 · RS Máx. 250 (≤5 días),Industria NO alineada,20 sesiones,Todo,3597,1.55,-0.89,47.2,11.1
+2 · RS Máx. 250 (≤5 días),Industria NO alineada,20 sesiones,SPX sobre SMA200,3262,1.43,-0.87,47.2,11.6
+2 · RS Máx. 250 (≤5 días),Industria NO alineada,20 sesiones,SPX bajo SMA200,335,2.69,-1.18,47.2,6.9
+2 · RS Máx. 250 (≤5 días),Industria NO alineada,60 sesiones,Todo,3597,2.58,-3.07,45.3,21.3
+2 · RS Máx. 250 (≤5 días),Industria NO alineada,60 sesiones,SPX sobre SMA200,3262,2.4,-2.9,45.5,21.5
+2 · RS Máx. 250 (≤5 días),Industria NO alineada,60 sesiones,SPX bajo SMA200,335,4.3,-3.97,43.9,19.7
+2a · … antes que el precio,Todas,20 sesiones,Todo,5418,1.19,-0.76,47.9,11.7
+2a · … antes que el precio,Todas,20 sesiones,SPX sobre SMA200,4491,1.43,-0.65,48.1,12.4
+2a · … antes que el precio,Todas,20 sesiones,SPX bajo SMA200,927,0.04,-1.01,47.2,8.4
+2a · … antes que el precio,Todas,60 sesiones,Todo,5418,3.35,-2.9,45.4,21.5
+2a · … antes que el precio,Todas,60 sesiones,SPX sobre SMA200,4491,3.04,-3.09,45.3,21.5
+2a · … antes que el precio,Todas,60 sesiones,SPX bajo SMA200,927,4.86,-2.18,46.0,21.5
+2a · … antes que el precio,Industria Líder o Emergente,20 sesiones,Todo,3037,1.12,-0.57,48.5,12.4
+2a · … antes que el precio,Industria Líder o Emergente,20 sesiones,SPX sobre SMA200,2369,1.37,-0.39,48.7,13.2
+2a · … antes que el precio,Industria Líder o Emergente,20 sesiones,SPX bajo SMA200,668,0.25,-0.79,47.8,9.4
+2a · … antes que el precio,Industria Líder o Emergente,60 sesiones,Todo,3037,3.66,-3.02,45.2,21.9
+2a · … antes que el precio,Industria Líder o Emergente,60 sesiones,SPX sobre SMA200,2369,3.18,-3.4,44.8,21.8
+2a · … antes que el precio,Industria Líder o Emergente,60 sesiones,SPX bajo SMA200,668,5.34,-1.53,46.4,22.2
+2a · … antes que el precio,Industria solo Líder,20 sesiones,Todo,2265,1.0,-0.93,47.8,11.7
+2a · … antes que el precio,Industria solo Líder,20 sesiones,SPX sobre SMA200,1737,1.5,-0.6,48.3,12.8
+2a · … antes que el precio,Industria solo Líder,20 sesiones,SPX bajo SMA200,528,-0.65,-1.46,46.0,8.1
+2a · … antes que el precio,Industria solo Líder,60 sesiones,Todo,2265,3.84,-2.55,45.6,22.4
+2a · … antes que el precio,Industria solo Líder,60 sesiones,SPX sobre SMA200,1737,3.25,-2.54,46.4,22.3
+2a · … antes que el precio,Industria solo Líder,60 sesiones,SPX bajo SMA200,528,5.77,-2.56,43.0,22.7
+2a · … antes que el precio,Industria NO Líder,20 sesiones,Todo,3153,1.32,-0.68,48.0,11.7
+2a · … antes que el precio,Industria NO Líder,20 sesiones,SPX sobre SMA200,2754,1.38,-0.7,47.9,12.2
+2a · … antes que el precio,Industria NO Líder,20 sesiones,SPX bajo SMA200,399,0.96,-0.4,48.9,8.8
+2a · … antes que el precio,Industria NO Líder,60 sesiones,Todo,3153,3.0,-3.29,45.2,20.9
+2a · … antes que el precio,Industria NO Líder,60 sesiones,SPX sobre SMA200,2754,2.9,-3.63,44.6,21.0
+2a · … antes que el precio,Industria NO Líder,60 sesiones,SPX bajo SMA200,399,3.66,-0.17,49.9,19.8
+2a · … antes que el precio,Industria NO alineada,20 sesiones,Todo,2381,1.27,-0.89,47.2,10.9
+2a · … antes que el precio,Industria NO alineada,20 sesiones,SPX sobre SMA200,2122,1.49,-0.84,47.4,11.5
+2a · … antes que el precio,Industria NO alineada,20 sesiones,SPX bajo SMA200,259,-0.51,-1.35,45.9,5.8
+2a · … antes que el precio,Industria NO alineada,60 sesiones,Todo,2381,2.96,-2.84,45.7,21.1
+2a · … antes que el precio,Industria NO alineada,60 sesiones,SPX sobre SMA200,2122,2.87,-2.63,45.8,21.3
+2a · … antes que el precio,Industria NO alineada,60 sesiones,SPX bajo SMA200,259,3.64,-3.82,44.8,19.7
+2b · … con el precio en máx.,Todas,20 sesiones,Todo,3004,2.06,-0.97,47.3,13.4
+2b · … con el precio en máx.,Todas,20 sesiones,SPX sobre SMA200,2710,2.06,-0.79,48.0,13.8
+2b · … con el precio en máx.,Todas,20 sesiones,SPX bajo SMA200,294,2.01,-3.94,40.1,9.9
+2b · … con el precio en máx.,Todas,60 sesiones,Todo,3004,4.31,-2.07,47.4,23.5
+2b · … con el precio en máx.,Todas,60 sesiones,SPX sobre SMA200,2710,4.12,-2.07,47.6,23.9
+2b · … con el precio en máx.,Todas,60 sesiones,SPX bajo SMA200,294,6.06,-2.38,45.2,19.7
+2b · … con el precio en máx.,Industria Líder o Emergente,20 sesiones,Todo,1788,2.03,-1.09,47.3,14.7
+2b · … con el precio en máx.,Industria Líder o Emergente,20 sesiones,SPX sobre SMA200,1570,2.6,-0.5,48.8,15.4
+2b · … con el precio en máx.,Industria Líder o Emergente,20 sesiones,SPX bajo SMA200,218,-2.03,-5.18,36.2,9.6
+2b · … con el precio en máx.,Industria Líder o Emergente,60 sesiones,Todo,1788,5.98,-0.6,49.2,24.8
+2b · … con el precio en máx.,Industria Líder o Emergente,60 sesiones,SPX sobre SMA200,1570,6.0,-0.33,49.6,25.5
+2b · … con el precio en máx.,Industria Líder o Emergente,60 sesiones,SPX bajo SMA200,218,5.89,-1.55,46.8,19.7
+2b · … con el precio en máx.,Industria solo Líder,20 sesiones,Todo,1312,2.88,-1.08,47.4,15.7
+2b · … con el precio en máx.,Industria solo Líder,20 sesiones,SPX sobre SMA200,1153,3.56,-0.47,49.2,16.6
+2b · … con el precio en máx.,Industria solo Líder,20 sesiones,SPX bajo SMA200,159,-2.11,-5.41,34.6,9.4
+2b · … con el precio en máx.,Industria solo Líder,60 sesiones,Todo,1312,7.52,-0.31,49.5,25.5
+2b · … con el precio en máx.,Industria solo Líder,60 sesiones,SPX sobre SMA200,1153,7.24,-0.36,49.5,25.9
+2b · … con el precio en máx.,Industria solo Líder,60 sesiones,SPX bajo SMA200,159,9.54,-0.26,49.1,22.0
+2b · … con el precio en máx.,Industria NO Líder,20 sesiones,Todo,1692,1.42,-0.91,47.2,11.7
+2b · … con el precio en máx.,Industria NO Líder,20 sesiones,SPX sobre SMA200,1557,0.95,-0.91,47.2,11.8
+2b · … con el precio en máx.,Industria NO Líder,20 sesiones,SPX bajo SMA200,135,6.86,-1.26,46.7,10.4
+2b · … con el precio en máx.,Industria NO Líder,60 sesiones,Todo,1692,1.82,-3.18,45.7,22.0
+2b · … con el precio en máx.,Industria NO Líder,60 sesiones,SPX sobre SMA200,1557,1.81,-2.9,46.2,22.5
+2b · … con el precio en máx.,Industria NO Líder,60 sesiones,SPX bajo SMA200,135,1.97,-6.54,40.7,17.0
+2b · … con el precio en máx.,Industria NO alineada,20 sesiones,Todo,1216,2.09,-0.9,47.3,11.6
+2b · … con el precio en máx.,Industria NO alineada,20 sesiones,SPX sobre SMA200,1140,1.32,-0.91,47.0,11.7
+2b · … con el precio en máx.,Industria NO alineada,20 sesiones,SPX bajo SMA200,76,13.6,0.24,51.3,10.5
+2b · … con el precio en máx.,Industria NO alineada,60 sesiones,Todo,1216,1.85,-3.41,44.7,21.7
+2b · … con el precio en máx.,Industria NO alineada,60 sesiones,SPX sobre SMA200,1140,1.53,-3.33,44.9,21.8
+2b · … con el precio en máx.,Industria NO alineada,60 sesiones,SPX bajo SMA200,76,6.55,-5.87,40.8,19.7
+3 · Sacudida (Punto Azul v3 ≤5 velas),Todas,20 sesiones,Todo,384,0.3,-0.15,49.2,8.6
+3 · Sacudida (Punto Azul v3 ≤5 velas),Todas,20 sesiones,SPX sobre SMA200,87,6.0,4.12,60.9,17.2
+3 · Sacudida (Punto Azul v3 ≤5 velas),Todas,20 sesiones,SPX bajo SMA200,297,-1.37,-1.01,45.8,6.1
+3 · Sacudida (Punto Azul v3 ≤5 velas),Todas,60 sesiones,Todo,384,3.49,-2.2,47.4,21.6
+3 · Sacudida (Punto Azul v3 ≤5 velas),Todas,60 sesiones,SPX sobre SMA200,87,8.65,5.7,52.9,27.6
+3 · Sacudida (Punto Azul v3 ≤5 velas),Todas,60 sesiones,SPX bajo SMA200,297,1.98,-2.86,45.8,19.9
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria Líder o Emergente,20 sesiones,Todo,255,0.27,-0.07,49.8,9.8
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria Líder o Emergente,20 sesiones,SPX sobre SMA200,43,7.21,5.12,67.4,20.9
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria Líder o Emergente,20 sesiones,SPX bajo SMA200,212,-1.14,-0.89,46.2,7.5
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria Líder o Emergente,60 sesiones,Todo,255,4.04,-1.32,47.1,22.0
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria Líder o Emergente,60 sesiones,SPX sobre SMA200,43,12.48,5.7,53.5,34.9
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria Líder o Emergente,60 sesiones,SPX bajo SMA200,212,2.33,-2.61,45.8,19.3
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria solo Líder,20 sesiones,Todo,197,-0.4,-0.6,49.2,7.1
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria solo Líder,20 sesiones,SPX bajo SMA200,169,-1.64,-1.46,45.6,5.3
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria solo Líder,60 sesiones,Todo,197,3.71,-3.21,43.7,19.8
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria solo Líder,60 sesiones,SPX bajo SMA200,169,2.49,-3.09,43.8,17.8
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO Líder,20 sesiones,Todo,187,1.03,-0.07,49.2,10.2
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO Líder,20 sesiones,SPX sobre SMA200,59,5.48,2.9,55.9,16.9
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO Líder,20 sesiones,SPX bajo SMA200,128,-1.02,-0.79,46.1,7.0
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO Líder,60 sesiones,Todo,187,3.26,1.04,51.3,23.5
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO Líder,60 sesiones,SPX sobre SMA200,59,7.52,7.07,57.6,25.4
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO Líder,60 sesiones,SPX bajo SMA200,128,1.3,-1.38,48.4,22.7
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO alineada,20 sesiones,Todo,129,0.36,-0.72,48.1,6.2
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO alineada,20 sesiones,SPX sobre SMA200,44,4.81,1.51,54.5,13.6
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO alineada,20 sesiones,SPX bajo SMA200,85,-1.95,-1.52,44.7,2.4
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO alineada,60 sesiones,Todo,129,2.41,-3.69,48.1,20.9
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO alineada,60 sesiones,SPX sobre SMA200,44,4.91,5.0,52.3,20.5
+3 · Sacudida (Punto Azul v3 ≤5 velas),Industria NO alineada,60 sesiones,SPX bajo SMA200,85,1.11,-3.76,45.9,21.2
+4 · Nuevas Líderes (top 3% 1M),Todas,20 sesiones,Todo,2761,1.3,-2.08,45.6,16.7
+4 · Nuevas Líderes (top 3% 1M),Todas,20 sesiones,SPX sobre SMA200,2420,0.85,-2.4,44.9,17.4
+4 · Nuevas Líderes (top 3% 1M),Todas,20 sesiones,SPX bajo SMA200,341,4.48,0.26,50.4,11.4
+4 · Nuevas Líderes (top 3% 1M),Todas,60 sesiones,Todo,2761,4.56,-8.08,41.3,24.9
+4 · Nuevas Líderes (top 3% 1M),Todas,60 sesiones,SPX sobre SMA200,2420,3.32,-9.76,40.6,24.5
+4 · Nuevas Líderes (top 3% 1M),Todas,60 sesiones,SPX bajo SMA200,341,13.32,-1.13,46.6,27.3
+4 · Nuevas Líderes (top 3% 1M),Industria Líder o Emergente,20 sesiones,Todo,1581,0.87,-1.98,46.4,17.6
+4 · Nuevas Líderes (top 3% 1M),Industria Líder o Emergente,20 sesiones,SPX sobre SMA200,1365,0.57,-2.4,45.6,18.4
+4 · Nuevas Líderes (top 3% 1M),Industria Líder o Emergente,20 sesiones,SPX bajo SMA200,216,2.83,0.56,51.4,12.5
+4 · Nuevas Líderes (top 3% 1M),Industria Líder o Emergente,60 sesiones,Todo,1581,5.55,-7.69,41.2,25.2
+4 · Nuevas Líderes (top 3% 1M),Industria Líder o Emergente,60 sesiones,SPX sobre SMA200,1365,3.74,-10.33,40.1,24.8
+4 · Nuevas Líderes (top 3% 1M),Industria Líder o Emergente,60 sesiones,SPX bajo SMA200,216,16.99,-0.5,47.7,27.8
+4 · Nuevas Líderes (top 3% 1M),Industria solo Líder,20 sesiones,Todo,1079,1.09,-1.73,47.1,18.0
+4 · Nuevas Líderes (top 3% 1M),Industria solo Líder,20 sesiones,SPX sobre SMA200,915,0.4,-2.52,45.6,18.6
+4 · Nuevas Líderes (top 3% 1M),Industria solo Líder,20 sesiones,SPX bajo SMA200,164,4.96,3.28,55.5,14.6
+4 · Nuevas Líderes (top 3% 1M),Industria solo Líder,60 sesiones,Todo,1079,5.96,-7.27,40.6,26.0
+4 · Nuevas Líderes (top 3% 1M),Industria solo Líder,60 sesiones,SPX sobre SMA200,915,3.1,-10.52,39.5,25.4
+4 · Nuevas Líderes (top 3% 1M),Industria solo Líder,60 sesiones,SPX bajo SMA200,164,21.97,-0.5,47.0,29.9
+4 · Nuevas Líderes (top 3% 1M),Industria NO Líder,20 sesiones,Todo,1682,1.43,-2.32,44.6,15.8
+4 · Nuevas Líderes (top 3% 1M),Industria NO Líder,20 sesiones,SPX sobre SMA200,1505,1.13,-2.38,44.5,16.7
+4 · Nuevas Líderes (top 3% 1M),Industria NO Líder,20 sesiones,SPX bajo SMA200,177,4.03,-1.51,45.8,8.5
+4 · Nuevas Líderes (top 3% 1M),Industria NO Líder,60 sesiones,Todo,1682,3.66,-8.71,41.8,24.1
+4 · Nuevas Líderes (top 3% 1M),Industria NO Líder,60 sesiones,SPX sobre SMA200,1505,3.46,-9.17,41.3,24.1
+4 · Nuevas Líderes (top 3% 1M),Industria NO Líder,60 sesiones,SPX bajo SMA200,177,5.3,-3.67,46.3,24.9
+4 · Nuevas Líderes (top 3% 1M),Industria NO alineada,20 sesiones,Todo,1180,1.87,-2.23,44.6,15.4
+4 · Nuevas Líderes (top 3% 1M),Industria NO alineada,20 sesiones,SPX sobre SMA200,1055,1.22,-2.41,44.1,16.1
+4 · Nuevas Líderes (top 3% 1M),Industria NO alineada,20 sesiones,SPX bajo SMA200,125,7.32,-0.4,48.8,9.6
+4 · Nuevas Líderes (top 3% 1M),Industria NO alineada,60 sesiones,Todo,1180,3.23,-8.69,41.5,24.4
+4 · Nuevas Líderes (top 3% 1M),Industria NO alineada,60 sesiones,SPX sobre SMA200,1055,2.79,-8.74,41.1,24.2
+4 · Nuevas Líderes (top 3% 1M),Industria NO alineada,60 sesiones,SPX bajo SMA200,125,6.97,-5.25,44.8,26.4
