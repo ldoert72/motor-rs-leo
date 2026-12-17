@@ -75,6 +75,7 @@ def calcular(C, H, L, V, b, clas):
     est_acc = est.reindex(columns=ind.values)
     est_acc.columns = C.columns
     alineada = est_acc.isin(['Líder', 'Emergente'])
+    solo_lider = est_acc == 'Líder'
     modos = {
         '0 · Base (filtro base)': base,
         '1 · RS Rating 80+': base & (rating >= 80),
@@ -84,7 +85,7 @@ def calcular(C, H, L, V, b, clas):
         '3 · Sacudida (Punto Azul v3 ≤5 velas)': base & (pa_dias <= 5),
         '4 · Nuevas Líderes (top 3% 1M)': base & top3,
     }
-    return modos, alineada, est, gr
+    return modos, alineada, solo_lider, est, gr
 
 def resumir(series, etiqueta, regimen, filas):
     for h, v in series.items():
@@ -104,13 +105,13 @@ def main():
     clas = pd.read_csv(m.OUT + 'clasificacion.csv')
     C, H, L, V, b = preparar(px, b)
     print('datos', C.shape, round((time.time() - t0) / 60, 1), 'min', flush=True)
-    modos, alineada, est, gr = calcular(C, H, L, V, b, clas)
+    modos, alineada, solo_lider, est, gr = calcular(C, H, L, V, b, clas)
     fwd = {h: (C.shift(-h) / C - 1).sub(b.shift(-h) / b - 1, axis=0) * 100 for h in H_FWD}
     regimen = pd.Series(np.where(b > b.rolling(200).mean(), 'SPX sobre SMA200', 'SPX bajo SMA200'), index=C.index)
     fechas = C.index[300:-60:PASO]
     filas = []
     for nombre, mask in modos.items():
-        for sub, extra in (('Todas', None), ('Industria alineada', alineada), ('Industria NO alineada', ~alineada)):
+        for sub, extra in (('Todas', None), ('Industria Líder o Emergente', alineada), ('Industria solo Líder', solo_lider), ('Industria NO Líder', ~solo_lider), ('Industria NO alineada', ~alineada)):
             mk = mask.loc[fechas] if extra is None else (mask & extra).loc[fechas]
             ser = {h: fwd[h].loc[fechas].where(mk).stack().dropna() for h in H_FWD}
             resumir(ser, {'Modo': nombre, 'Industria': sub}, regimen, filas)
