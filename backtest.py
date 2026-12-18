@@ -111,7 +111,33 @@ def anticipacion(C, H, L, V, base, rating, solo_lider, modos):
     dadr21 = (C - e21) / (C * adr / 100)
     m1, m2, m3, m4 = (modos[k] for k in ('1 · RS Rating 80+', '2 · RS Máx. 250 (≤5 días)', '3 · Sacudida (Punto Azul v3 ≤5 velas)', '4 · Nuevas Líderes (top 3% 1M)'))
     nsen = m1.astype(int) + m2.astype(int) + m3.astype(int) + m4.astype(int)
+    # v4: ¿qué orden dentro de la hoja Señales? Universo = filtro base + al menos 1 de los 4 modos
+    sen = base & (nsen >= 1)
+    rs1m = rating - rating.shift(20)
+    ema = dadr21.abs() <= 1
     G = {
+        'K0 · Señales (base + 1 modo o más)': sen,
+        'K1 · Señales · RS < 80': sen & (rating < 80),
+        'K2 · Señales · RS 80-89': sen & (rating >= 80) & (rating < 90),
+        'K3 · Señales · RS 90-94': sen & (rating >= 90) & (rating < 95),
+        'K4 · Señales · RS 95-99': sen & (rating >= 95),
+        'L1 · Señales · en EMA 21 (±1 ADR)': sen & ema,
+        'L2 · Señales · fuera de EMA 21': sen & ~ema,
+        'L3 · Señales · RS 95-99 y en EMA 21': sen & (rating >= 95) & ema,
+        'L4 · Señales · RS 90-94 y en EMA 21': sen & (rating >= 90) & (rating < 95) & ema,
+        'L5 · Señales · RS 80-89 y en EMA 21': sen & (rating >= 80) & (rating < 90) & ema,
+        'M1 · Señales · a <5% del máx. 52s': sen & (bajo < 5),
+        'M2 · Señales · 5-10% bajo el máx.': sen & (bajo >= 5) & (bajo < 10),
+        'M3 · Señales · 10-15% bajo el máx.': sen & (bajo >= 10) & (bajo < 15),
+        'M4 · Señales · 15-25% bajo el máx.': sen & (bajo >= 15) & (bajo < 25),
+        'M5 · Señales · 25%+ bajo el máx.': sen & (bajo >= 25),
+        'N1 · Señales · Estirada < 3': sen & (adrx < 3),
+        'N2 · Señales · Estirada 3-6': sen & (adrx >= 3) & (adrx < 6),
+        'N3 · Señales · Estirada 6-12': sen & (adrx >= 6) & (adrx < 12),
+        'N4 · Señales · Estirada 12+': sen & (adrx >= 12),
+        'P1 · Señales · RS bajó en el mes': sen & (rs1m < 0),
+        'P2 · Señales · RS subió 0-5 en el mes': sen & (rs1m >= 0) & (rs1m <= 5),
+        'P3 · Señales · RS subió 6+ en el mes': sen & (rs1m > 5),
         'H1 · ADRx < 3': lid & (adrx < 3),
         'H2 · ADRx 3-5': lid & (adrx >= 3) & (adrx < 5),
         'H3 · ADRx 5-8': lid & (adrx >= 5) & (adrx < 8),
