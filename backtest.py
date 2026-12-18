@@ -88,7 +88,7 @@ def calcular(C, H, L, V, b, clas):
     return modos, alineada, solo_lider, est, gr, base, rating
 
 
-def anticipacion(C, H, L, V, base, rating, solo_lider, modos):
+def anticipacion(C, H, L, V, base, rating, solo_lider, modos, b):
     """v3 · ¿Conviene comprar líderes ESTIRADAS o QUIETAS? Universo: filtro base + RS 80+ (líderes).
     Medidas con fuente: ATR múltiplo de la SMA 50 (Jeff Sun) · rango que se contrae y volumen seco (VCP Minervini,
     anticipación Stockbee) · cerca de la EMA 8/21 (surfear la media, Qullamaggie). Los CORTES los decide este backtest."""
@@ -115,7 +115,43 @@ def anticipacion(C, H, L, V, base, rating, solo_lider, modos):
     sen = base & (nsen >= 1)
     rs1m = rating - rating.shift(20)
     ema = dadr21.abs() <= 1
+    # v5 · Elite Swing Traders
+    def col(x): return pd.DataFrame(np.repeat(x.values[:, None], C.shape[1], 1), index=C.index, columns=C.columns)
+    bhi = b.rolling(252, min_periods=200).max(); enpico = b >= bhi
+    pid = enpico.cumsum(); peor = (b / bhi - 1).groupby(pid).cummin() * 100       # peor caída desde el último máximo (como la franja)
+    corr, retro = col(peor <= -10), col(peor <= -5)
+    mkt_est = col(((b < b.ewm(span=21, adjust=False).mean()) | (b < b.rolling(50).mean())) & ((b / bhi - 1) <= -0.05))
+    e21sube = e21 > e21.shift(5)
+    est_scan = base & (C > e21) & e21sube & (bajo < 10)
+    Cpk = C.where(col(enpico)).ffill(); bpk = b.where(enpico).ffill()
+    relpk = (C / Cpk - 1).sub(b / bpk - 1, axis=0) * 100
+    resist = base & (relpk.where(base).rank(axis=1, pct=True) >= 0.8)
+    hv1 = (V >= V.rolling(252, min_periods=200).max()).rolling(10).max().astype(bool)
+    hve = (V >= V.expanding(min_periods=500).max()).rolling(10).max().astype(bool)
+    bret = b.pct_change()
+    rdia = col(bret <= -0.01) & (C >= C.shift(1)) & (V > V.rolling(50).mean())
+    rdias = rdia.astype(int).rolling(20).sum()
+    r90 = base & (rating >= 90)
     G = {
+        'R1 · Corrección (peor caída 10%+) · Señales RS 95-99': sen & corr & (rating >= 95),
+        'R2 · Corrección · Señales RS 90-94': sen & corr & (rating >= 90) & (rating < 95),
+        'R3 · Corrección · Señales RS 80-89': sen & corr & (rating >= 80) & (rating < 90),
+        'R4 · Retroceso o más (5%+) · Señales RS 95-99': sen & retro & (rating >= 95),
+        'R5 · Retroceso o más · Señales RS 90-94': sen & retro & (rating >= 90) & (rating < 95),
+        'S0 · Mercado como EST (SPX bajo 21/50 y 5%+ abajo) · filtro base': base & mkt_est,
+        'S1 · Escaneo EST completo (sobre EMA21 que sube + <10% del máx.)': est_scan & mkt_est,
+        'S2 · Escaneo EST sin el corte de 10%': base & (C > e21) & e21sube & mkt_est,
+        'S3 · Resistió: top 20% vs SPX desde el pico (como hoja Resistieron)': resist & mkt_est,
+        'S4 · Resistió + escaneo EST': resist & est_scan & mkt_est,
+        'V0 · RS 90+ (filtro base)': r90,
+        'V1 · RS 90+ con HV1 (vol. más alto 1 año) en 10 días': r90 & hv1,
+        'V2 · RS 90+ sin HV1': r90 & ~hv1,
+        'V3 · RS 90+ con HVE (vol. más alto del historial) en 10 días': r90 & hve,
+        'V4 · Señales con HV1 en 10 días': sen & hv1,
+        'V5 · Señales sin HV1': sen & ~hv1,
+        'Q1 · Base: 1 día resistió (SPX -1%+, acción verde con volumen) en 20d': base & (rdias == 1),
+        'Q2 · Base: 2+ días resistió en 20d': base & (rdias >= 2),
+        'Q3 · Base: ningún día resistió en 20d, con SPX que cayó 1%+ algún día': base & (rdias == 0) & col((bret <= -0.01).rolling(20).max().astype(bool)),
         'K0 · Señales (base + 1 modo o más)': sen,
         'K1 · Señales · RS < 80': sen & (rating < 80),
         'K2 · Señales · RS 80-89': sen & (rating >= 80) & (rating < 90),
@@ -207,7 +243,7 @@ def main():
     out = pd.DataFrame(filas)
     # v3: anticipación (¿estiradas o quietas?)
     afil = []
-    for nombre, mask in anticipacion(C, H, L, V, base, rating, solo_lider, modos).items():
+    for nombre, mask in anticipacion(C, H, L, V, base, rating, solo_lider, modos, b).items():
         for sub, extra in (('Todas', None), ('Industria solo Líder', solo_lider)):
             mk = mask.loc[fechas] if extra is None else (mask & extra).loc[fechas]
             ser = {h: fwd[h].loc[fechas].where(mk).stack().dropna() for h in H_FWD}
