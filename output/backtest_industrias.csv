@@ -1,31 +1,31 @@
 Estado industria,Horizonte,Mercado,Señales,Exceso_promedio_%,Exceso_mediano_%,Gana_al_SPX_%,Gana_+20%_%
-Líder,20 sesiones,Todo,5231,0.58,-0.02,49.9,3.0
-Líder,20 sesiones,SPX sobre SMA200,4146,0.55,-0.36,48.5,3.3
-Líder,20 sesiones,SPX bajo SMA200,1085,0.7,0.78,55.4,1.9
-Líder,60 sesiones,Todo,5231,1.99,-0.93,47.0,12.2
-Líder,60 sesiones,SPX sobre SMA200,4146,1.69,-1.42,45.3,12.5
-Líder,60 sesiones,SPX bajo SMA200,1085,3.13,1.12,53.3,10.9
-Emergente,20 sesiones,Todo,2891,-0.21,-0.78,44.8,2.4
-Emergente,20 sesiones,SPX sobre SMA200,2317,-0.21,-0.85,44.6,2.4
-Emergente,20 sesiones,SPX bajo SMA200,574,-0.23,-0.47,45.6,2.3
-Emergente,60 sesiones,Todo,2891,-0.16,-1.43,44.4,7.9
-Emergente,60 sesiones,SPX sobre SMA200,2317,-0.62,-1.93,42.9,7.9
-Emergente,60 sesiones,SPX bajo SMA200,574,1.66,0.08,50.7,7.7
-Pierde Fuerza,20 sesiones,Todo,3825,0.04,-0.37,47.6,1.7
-Pierde Fuerza,20 sesiones,SPX sobre SMA200,3078,-0.26,-0.72,45.3,1.4
-Pierde Fuerza,20 sesiones,SPX bajo SMA200,747,1.3,0.79,57.0,2.7
-Pierde Fuerza,60 sesiones,Todo,3825,0.81,-0.53,47.8,7.4
-Pierde Fuerza,60 sesiones,SPX sobre SMA200,3078,-0.26,-1.45,44.4,6.2
-Pierde Fuerza,60 sesiones,SPX bajo SMA200,747,5.2,2.72,61.6,12.2
-Neutral,20 sesiones,Todo,24757,-0.18,-0.51,46.3,0.9
-Neutral,20 sesiones,SPX sobre SMA200,19666,-0.35,-0.69,44.9,0.8
-Neutral,20 sesiones,SPX bajo SMA200,5091,0.46,0.27,51.9,1.0
-Neutral,60 sesiones,Todo,24757,-0.47,-1.39,44.3,4.7
-Neutral,60 sesiones,SPX sobre SMA200,19666,-0.92,-1.89,42.3,4.6
-Neutral,60 sesiones,SPX bajo SMA200,5091,1.28,0.43,51.9,4.8
-Evitar,20 sesiones,Todo,4257,-0.98,-1.2,42.9,2.4
-Evitar,20 sesiones,SPX sobre SMA200,3387,-1.54,-1.44,41.2,1.8
+Líder,20 sesiones,Todo,5223,0.6,0.01,50.0,3.0
+Líder,20 sesiones,SPX sobre SMA200,4140,0.56,-0.31,48.6,3.3
+Líder,20 sesiones,SPX bajo SMA200,1083,0.73,0.82,55.5,1.9
+Líder,60 sesiones,Todo,5223,2.05,-0.85,47.2,12.2
+Líder,60 sesiones,SPX sobre SMA200,4140,1.76,-1.32,45.7,12.6
+Líder,60 sesiones,SPX bajo SMA200,1083,3.15,1.12,53.3,10.9
+Emergente,20 sesiones,Todo,2899,-0.22,-0.78,44.8,2.3
+Emergente,20 sesiones,SPX sobre SMA200,2323,-0.23,-0.85,44.6,2.3
+Emergente,20 sesiones,SPX bajo SMA200,576,-0.22,-0.48,45.5,2.3
+Emergente,60 sesiones,Todo,2899,-0.19,-1.43,44.5,7.8
+Emergente,60 sesiones,SPX sobre SMA200,2323,-0.65,-1.93,43.1,7.8
+Emergente,60 sesiones,SPX bajo SMA200,576,1.65,0.06,50.3,7.6
+Pierde Fuerza,20 sesiones,Todo,3830,0.03,-0.37,47.5,1.7
+Pierde Fuerza,20 sesiones,SPX sobre SMA200,3085,-0.27,-0.72,45.3,1.4
+Pierde Fuerza,20 sesiones,SPX bajo SMA200,745,1.27,0.75,56.8,2.7
+Pierde Fuerza,60 sesiones,Todo,3830,0.75,-0.63,47.4,7.3
+Pierde Fuerza,60 sesiones,SPX sobre SMA200,3085,-0.31,-1.57,44.1,6.2
+Pierde Fuerza,60 sesiones,SPX bajo SMA200,745,5.13,2.54,61.1,11.8
+Neutral,20 sesiones,Todo,24753,-0.18,-0.51,46.3,0.9
+Neutral,20 sesiones,SPX sobre SMA200,19660,-0.34,-0.69,44.9,0.8
+Neutral,20 sesiones,SPX bajo SMA200,5093,0.46,0.27,52.0,1.0
+Neutral,60 sesiones,Todo,24753,-0.45,-1.37,44.4,4.7
+Neutral,60 sesiones,SPX sobre SMA200,19660,-0.91,-1.89,42.4,4.6
+Neutral,60 sesiones,SPX bajo SMA200,5093,1.3,0.46,52.1,4.9
+Evitar,20 sesiones,Todo,4256,-0.94,-1.17,43.3,2.4
+Evitar,20 sesiones,SPX sobre SMA200,3386,-1.49,-1.37,41.6,1.8
 Evitar,20 sesiones,SPX bajo SMA200,870,1.19,-0.07,49.8,4.9
-Evitar,60 sesiones,Todo,4257,-2.85,-3.77,37.8,6.3
-Evitar,60 sesiones,SPX sobre SMA200,3387,-3.82,-4.35,35.8,5.3
-Evitar,60 sesiones,SPX bajo SMA200,870,0.94,-1.3,46.0,10.0
+Evitar,60 sesiones,Todo,4256,-2.75,-3.68,38.2,6.3
+Evitar,60 sesiones,SPX sobre SMA200,3386,-3.71,-4.28,36.1,5.4
+Evitar,60 sesiones,SPX bajo SMA200,870,0.98,-1.22,46.2,10.0
