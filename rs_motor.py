@@ -193,6 +193,10 @@ def calcular(px, bench, clas, bench_name):
     # clasificación
     res = res.join(clas.set_index('Ticker')[['Sector', 'Industry']], how='left')
     res.index.name = 'Ticker'
+    # v3 · Días que resistió (checklist Elite Swing Traders, validado en backtest v5): en los últimos 20 días,
+    # días en que el SPX cayó 1%+ y la acción cerró plana o verde con volumen sobre su promedio de 50 días
+    rdia = (b.pct_change() <= -0.01).values[:, None] & (C >= C.shift(1)) & (V > V.rolling(50).mean())
+    res['Dias_resistio'] = rdia.iloc[-20:].sum().reindex(res.index).fillna(0).astype(int)
     meta = {'fecha_datos': str(pd.Timestamp(last).date()), 'benchmark': bench_name,
             'spx_pico': str(pd.Timestamp(pk).date()), 'spx_minimo': str(pd.Timestamp(tr).date()),
             'spx_peor_caida': round(float(dd) * 100, 2), 'spx_caida_hoy': round(float(dd_hoy) * 100, 2),
