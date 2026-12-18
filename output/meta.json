@@ -1,12 +1,14 @@
 {
  "fecha_datos": "2026-12-17",
  "benchmark": "^GSPC",
- "spx_dd_60": -7.96,
- "spx_pico_60": "2026-10-06",
- "correccion_activa": true,
- "acciones": 5331,
- "universo": 5503,
+ "spx_pico": "2026-10-06",
+ "spx_minimo": "2026-12-15",
+ "spx_peor_caida": -11.84,
+ "spx_caida_hoy": -7.96,
+ "estado": "Corrección",
+ "acciones": 5439,
+ "universo": 5499,
  "sin_datos": 0,
- "minutos": 4.3,
- "generado_utc": "2026-12-17 23:02"
+ "minutos": 3.1,
+ "generado_utc": "2026-12-18 12:16"
 }
