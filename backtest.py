@@ -88,7 +88,7 @@ def calcular(C, H, L, V, b, clas):
     return modos, alineada, solo_lider, est, gr, base, rating
 
 
-def anticipacion(C, H, L, V, base, rating, solo_lider):
+def anticipacion(C, H, L, V, base, rating, solo_lider, modos):
     """v3 · ¿Conviene comprar líderes ESTIRADAS o QUIETAS? Universo: filtro base + RS 80+ (líderes).
     Medidas con fuente: ATR múltiplo de la SMA 50 (Jeff Sun) · rango que se contrae y volumen seco (VCP Minervini,
     anticipación Stockbee) · cerca de la EMA 8/21 (surfear la media, Qullamaggie). Los CORTES los decide este backtest."""
@@ -105,7 +105,25 @@ def anticipacion(C, H, L, V, base, rating, solo_lider):
     hi52 = C.rolling(252, min_periods=200).max(); bajo = (1 - C / hi52) * 100
     estirada_reciente = (atrx >= 4).rolling(20).max().astype(bool)
     lid = base & (rating >= 80)
+    # v3b: misma idea medida con ADR (lo que el Excel puede calcular con los datos que ya recibe)
+    adr = ((H / L).rolling(20).mean() - 1) * 100
+    adrx = ((C - s50) / s50) / (adr / 100)
+    dadr21 = (C - e21) / (C * adr / 100)
+    m1, m2, m3, m4 = (modos[k] for k in ('1 · RS Rating 80+', '2 · RS Máx. 250 (≤5 días)', '3 · Sacudida (Punto Azul v3 ≤5 velas)', '4 · Nuevas Líderes (top 3% 1M)'))
+    nsen = m1.astype(int) + m2.astype(int) + m3.astype(int) + m4.astype(int)
     G = {
+        'H1 · ADRx < 3': lid & (adrx < 3),
+        'H2 · ADRx 3-5': lid & (adrx >= 3) & (adrx < 5),
+        'H3 · ADRx 5-8': lid & (adrx >= 5) & (adrx < 8),
+        'H4 · ADRx 8-12': lid & (adrx >= 8) & (adrx < 12),
+        'H5 · ADRx 12+': lid & (adrx >= 12),
+        'I1 · Precio a ±0.5 ADR de EMA 21': lid & (dadr21.abs() <= 0.5),
+        'I2 · Precio a ±1 ADR de EMA 21': lid & (dadr21.abs() <= 1),
+        'I3 · Precio 1-3 ADR sobre EMA 21': lid & (dadr21 > 1) & (dadr21 <= 3),
+        'I4 · Precio 3+ ADR sobre EMA 21': lid & (dadr21 > 3),
+        'J1 · 1 señal (de los 4 modos)': base & (nsen == 1),
+        'J2 · 2 señales': base & (nsen == 2),
+        'J3 · 3+ señales': base & (nsen >= 3),
         'A0 · Líderes (base + RS 80+)': lid,
         'A1 · Estirada ATRx < 2': lid & (atrx < 2),
         'A2 · Estirada ATRx 2-4': lid & (atrx >= 2) & (atrx < 4),
@@ -163,7 +181,7 @@ def main():
     out = pd.DataFrame(filas)
     # v3: anticipación (¿estiradas o quietas?)
     afil = []
-    for nombre, mask in anticipacion(C, H, L, V, base, rating, solo_lider).items():
+    for nombre, mask in anticipacion(C, H, L, V, base, rating, solo_lider, modos).items():
         for sub, extra in (('Todas', None), ('Industria solo Líder', solo_lider)):
             mk = mask.loc[fechas] if extra is None else (mask & extra).loc[fechas]
             ser = {h: fwd[h].loc[fechas].where(mk).stack().dropna() for h in H_FWD}

@@ -18,7 +18,6 @@ LOOK = 250                            # ventana de máximos de la línea RS y de
 OUT = 'output/'
 STUDY_PRICE, STUDY_DV = 1.0, 1.5      # universo de estudio = scan base de Qullamaggie: precio $1+ y $1.5M+/día
 MIN_MEMBERS = 5
-CORR_DD = -0.05                       # corrección activa si el SPX está 5% o más bajo su máximo de 60 sesiones
 UA = {'User-Agent': 'Mozilla/5.0'}
 
 # ---------------------------------------------------------------- universo
@@ -160,9 +159,13 @@ def calcular(px, bench, clas, bench_name):
     for n in (50, 200): res[f'SMA{n}'] = Cf.rolling(n).mean().iloc[-1]
     res['Sobre_EMA21'] = (res.Precio > res.EMA21).astype(int)
     res['Sobre_EMA50'] = (res.Precio > res.EMA50).astype(int)
-    # corrección: desde el máximo de 60 sesiones del SPX
-    b60 = b.iloc[-60:]; pk = b60.idxmax(); dd = b.iloc[-1] / b60.max() - 1
-    res['Ret_desde_pico_SPX'] = (Cf.iloc[-1] / Cf.loc[pk] - 1) * 100
+    # caída del SPX: desde su máximo de 52 semanas (252 sesiones) hasta su cierre más bajo posterior
+    # (definición estándar: la corrección se mide de un cierre alto a un cierre bajo posterior y termina con un nuevo máximo)
+    b252 = b.iloc[-252:]; pk = b252.idxmax(); tr = b.loc[pk:].idxmin()
+    dd = b.loc[tr] / b.loc[pk] - 1                     # peor caída (≤ 0)
+    dd_hoy = b.iloc[-1] / b.loc[pk] - 1
+    # cuánto subió/bajó cada acción del pico al mínimo del SPX, y cuánto le ganó al SPX en ese tramo
+    res['Ret_desde_pico_SPX'] = (Cf.loc[tr] / Cf.loc[pk] - 1) * 100
     res['Rel_desde_pico_SPX'] = res.Ret_desde_pico_SPX - dd * 100
     # ---- v2: filtro base y modos con fuente
     # Etapa 2 = Trend Template completo de Minervini
@@ -191,8 +194,10 @@ def calcular(px, bench, clas, bench_name):
     res = res.join(clas.set_index('Ticker')[['Sector', 'Industry']], how='left')
     res.index.name = 'Ticker'
     meta = {'fecha_datos': str(pd.Timestamp(last).date()), 'benchmark': bench_name,
-            'spx_dd_60': round(float(dd) * 100, 2), 'spx_pico_60': str(pd.Timestamp(pk).date()),
-            'correccion_activa': bool(dd <= CORR_DD), 'acciones': int(len(res))}
+            'spx_pico': str(pd.Timestamp(pk).date()), 'spx_minimo': str(pd.Timestamp(tr).date()),
+            'spx_peor_caida': round(float(dd) * 100, 2), 'spx_caida_hoy': round(float(dd_hoy) * 100, 2),
+            'estado': ('Bajista' if dd <= -0.20 else 'Corrección' if dd <= -0.10 else 'Retroceso' if dd <= -0.05 else 'Sin caída'),
+            'acciones': int(len(res))}
     # ---------------- industrias y sectores: índice equiponderado de acciones líquidas
     liq = res[(res.Precio >= STUDY_PRICE) & (res.DolarVol_M >= STUDY_DV)].index
     ret = Cf[liq].pct_change().clip(-0.5, 0.5)
@@ -215,7 +220,7 @@ def calcular(px, bench, clas, bench_name):
                           'RS_NH250': int(gr.iloc[-1] >= gw.iloc[:-1].max()), 'RS_Dist_Max': (gr.iloc[-1] / gw.max() - 1) * 100,
                           'Pct_supera_SPX_5d': sub.Supera_SPX_5d.mean() * 100, 'Pct_supera_SPX_20d': sub.Supera_SPX_20d.mean() * 100,
                           'Pct_RS80': (sub.RS_Rating >= 80).mean() * 100, 'ADR_med': sub.ADR.median(),
-                          'Rel_desde_pico_SPX': (idx.iloc[-1] / idx.loc[pk] - 1 - dd) * 100,
+                          'Rel_desde_pico_SPX': (idx.loc[tr] / idx.loc[pk] - 1 - dd) * 100,
                           'RS_6M': rs6(gr, 0), 'RS_6M_3sem': rs6(gr, 15), 'RS_6M_6sem': rs6(gr, 30),
                           'RS_NH_1M': int(gr.iloc[-1] >= gr.iloc[-21:-1].max())})
         df = pd.DataFrame(filas)
