@@ -101,6 +101,8 @@ def percentil(score):
     r = score.rank(pct=True)
     return np.floor(r * 99.999).clip(1, 99)
 
+QC_EXCLUIDAS = []
+
 def calcular(px, bench, clas, bench_name):
     C = px.pivot(index='Date', columns='Ticker', values='Close').sort_index()
     H = px.pivot(index='Date', columns='Ticker', values='High').reindex(C.index)
@@ -109,6 +111,12 @@ def calcular(px, bench, clas, bench_name):
     b = bench.reindex(C.index).ffill()
     last = C.index[-1]
     vivos = C.columns[C.iloc[-1].notna() & (C.notna().sum() >= 60)]          # cotiza hoy y tiene 60+ sesiones
+    # Control de calidad: un salto de un día de x4 o más (o caída a menos de 1/5) en el último año casi siempre es un
+    # split o reverse split mal ajustado por el proveedor (ej. AATD +3,164% en 5 días). Esas acciones se excluyen.
+    r1 = C[vivos].iloc[-253:] / C[vivos].iloc[-253:].shift(1)
+    sosp = r1.columns[((r1 > 4) | (r1 < 0.2)).any()]
+    vivos = vivos.difference(sosp)
+    QC_EXCLUIDAS[:] = sorted(sosp)
     C, H, L, V = C[vivos], H[vivos], L[vivos], V[vivos]
     nbar = C.notna().sum()
     Cf = C.ffill()
@@ -280,7 +288,8 @@ def main():
     clas = industrias_map(sorted(px.Ticker.unique()))
     res, grupos, meta = calcular(px, bench, clas, bname)
     meta.update({'universo': len(tick), 'sin_datos': len(faltan), 'minutos': round((time.time() - t0) / 60, 1),
-                 'generado_utc': dt.datetime.utcnow().strftime('%Y-%m-%d %H:%M')})
+                 'generado_utc': dt.datetime.utcnow().strftime('%Y-%m-%d %H:%M'),
+                 'excluidas_por_datos': len(QC_EXCLUIDAS), 'excluidas_ejemplos': QC_EXCLUIDAS[:30]})
     if meta['acciones'] < 3000:
         raise SystemExit(f"Solo {meta['acciones']} acciones con datos: no se publica (los archivos de ayer quedan).")
     res.round(4).to_csv(OUT + 'acciones.csv')
