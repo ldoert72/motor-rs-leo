@@ -108,6 +108,8 @@ def calcular(px, bench, clas, bench_name):
     H = px.pivot(index='Date', columns='Ticker', values='High').reindex(C.index)
     L = px.pivot(index='Date', columns='Ticker', values='Low').reindex(C.index)
     V = px.pivot(index='Date', columns='Ticker', values='Volume').reindex(C.index)
+    # si el último día lo tienen pocas acciones (corrida antes de la apertura o datos a medias), se descarta ese día
+    while C.iloc[-1].notna().mean() < 0.5: C, H, L, V = C.iloc[:-1], H.iloc[:-1], L.iloc[:-1], V.iloc[:-1]
     b = bench.reindex(C.index).ffill()
     last = C.index[-1]
     vivos = C.columns[C.iloc[-1].notna() & (C.notna().sum() >= 60)]          # cotiza hoy y tiene 60+ sesiones
