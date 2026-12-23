@@ -102,6 +102,7 @@ def percentil(score):
     return np.floor(r * 99.999).clip(1, 99)
 
 QC_EXCLUIDAS = []
+DIAG = {}
 
 def calcular(px, bench, clas, bench_name):
     C = px.pivot(index='Date', columns='Ticker', values='Close').sort_index()
@@ -109,13 +110,20 @@ def calcular(px, bench, clas, bench_name):
     L = px.pivot(index='Date', columns='Ticker', values='Low').reindex(C.index)
     V = px.pivot(index='Date', columns='Ticker', values='Volume').reindex(C.index)
     # si el último día lo tienen pocas acciones (corrida antes de la apertura o datos a medias), se descarta ese día
-    while C.iloc[-1].notna().mean() < 0.5: C, H, L, V = C.iloc[:-1], H.iloc[:-1], L.iloc[:-1], V.iloc[:-1]
+    cob = C.notna().sum(axis=1); ref = cob.iloc[-20:].median()
+    DIAG['cobertura_ultimos'] = {str(pd.Timestamp(k).date()): int(v) for k, v in cob.iloc[-4:].items()}
+    while C.notna().sum(axis=1).iloc[-1] < 0.5 * ref: C, H, L, V = C.iloc[:-1], H.iloc[:-1], L.iloc[:-1], V.iloc[:-1]
+    # pico de un solo día que se revierte al día siguiente = dato malo del proveedor → se borra ese día
+    r = C / C.ffill().shift(1); rn = C.shift(-1) / C
+    malo = ((r > 3) & (rn < 1 / 3)) | ((r < 1 / 3) & (rn > 3))
+    DIAG['picos_borrados'] = int(malo.values.sum())
+    C, H, L = C.mask(malo), H.mask(malo), L.mask(malo)
     b = bench.reindex(C.index).ffill()
     last = C.index[-1]
     vivos = C.columns[C.iloc[-1].notna() & (C.notna().sum() >= 60)]          # cotiza hoy y tiene 60+ sesiones
     # Control de calidad: un salto de un día de x4 o más (o caída a menos de 1/5) en el último año casi siempre es un
     # split o reverse split mal ajustado por el proveedor (ej. AATD +3,164% en 5 días). Esas acciones se excluyen.
-    r1 = C[vivos].iloc[-253:] / C[vivos].iloc[-253:].shift(1)
+    Cv = C[vivos].ffill().iloc[-64:]; r1 = Cv / Cv.shift(1)           # solo saltos de los últimos 3 meses
     sosp = r1.columns[((r1 > 4) | (r1 < 0.2)).any()]
     vivos = vivos.difference(sosp)
     QC_EXCLUIDAS[:] = sorted(sosp)
@@ -291,7 +299,7 @@ def main():
     res, grupos, meta = calcular(px, bench, clas, bname)
     meta.update({'universo': len(tick), 'sin_datos': len(faltan), 'minutos': round((time.time() - t0) / 60, 1),
                  'generado_utc': dt.datetime.utcnow().strftime('%Y-%m-%d %H:%M'),
-                 'excluidas_por_datos': len(QC_EXCLUIDAS), 'excluidas_ejemplos': QC_EXCLUIDAS[:30]})
+                 'excluidas_por_datos': len(QC_EXCLUIDAS), 'excluidas_ejemplos': QC_EXCLUIDAS[:30], **DIAG})
     if meta['acciones'] < 3000:
         raise SystemExit(f"Solo {meta['acciones']} acciones con datos: no se publica (los archivos de ayer quedan).")
     res.round(4).to_csv(OUT + 'acciones.csv')
