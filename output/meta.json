@@ -1,17 +1,17 @@
 {
- "fecha_datos": "2026-12-29",
+ "fecha_datos": "2026-12-30",
  "benchmark": "^GSPC",
  "spx_pico": "2026-10-06",
  "spx_minimo": "2026-12-15",
  "spx_peor_caida": -11.84,
- "spx_caida_hoy": -5.44,
+ "spx_caida_hoy": -6.23,
  "estado": "Corrección",
- "acciones": 5389,
- "universo": 5491,
+ "acciones": 5399,
+ "universo": 5490,
  "sin_datos": 2,
- "minutos": 5.2,
- "generado_utc": "2026-12-30 02:59",
- "excluidas_por_datos": 39,
+ "minutos": 2.9,
+ "generado_utc": "2026-12-31 02:58",
+ "excluidas_por_datos": 40,
  "excluidas_ejemplos": [
   "ABOS",
   "AGXI",
@@ -32,6 +32,7 @@
   "IMUX",
   "INLF",
   "IVA",
+  "JEM",
   "LICN",
   "MKDW",
   "MTEK",
@@ -41,14 +42,13 @@
   "PARA",
   "POM",
   "PSIG",
-  "RETO",
-  "RUBI"
+  "RETO"
  ],
  "cobertura_ultimos": {
-  "2026-12-23": 5481,
   "2026-12-24": 5481,
   "2026-12-28": 5482,
-  "2026-12-29": 5477
+  "2026-12-29": 5483,
+  "2026-12-30": 5486
  },
  "picos_borrados": 18
 }
