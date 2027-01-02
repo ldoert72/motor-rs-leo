@@ -6,12 +6,12 @@
  "spx_peor_caida": -11.84,
  "spx_caida_hoy": -7.08,
  "estado": "Corrección",
- "acciones": 5402,
+ "acciones": 5407,
  "universo": 5491,
  "sin_datos": 2,
  "minutos": 4.0,
- "generado_utc": "2027-01-01 03:04",
- "excluidas_por_datos": 38,
+ "generado_utc": "2027-01-02 02:53",
+ "excluidas_por_datos": 39,
  "excluidas_ejemplos": [
   "ABOS",
   "AGXI",
@@ -37,18 +37,18 @@
   "MTEK",
   "MTXL",
   "NCT",
+  "OMSW",
   "PARA",
   "POM",
   "PSIG",
   "RETO",
-  "RUBI",
-  "SXTC"
+  "RUBI"
  ],
  "cobertura_ultimos": {
-  "2026-12-28": 5483,
-  "2026-12-29": 5484,
-  "2026-12-30": 5484,
-  "2026-12-31": 5486
+  "2026-12-28": 5487,
+  "2026-12-29": 5488,
+  "2026-12-30": 5488,
+  "2026-12-31": 5488
  },
  "picos_borrados": 18
 }
